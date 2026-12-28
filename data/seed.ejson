@@ -1,0 +1,2132 @@
+{
+  "users": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000001"
+      },
+      "email": "gati@example.invalid",
+      "name": "Gati",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000002"
+      },
+      "email": "ranjana@example.invalid",
+      "name": "Ranjana",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000003"
+      },
+      "email": "vikram@example.invalid",
+      "name": "Vikram",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000004"
+      },
+      "email": "neha@example.invalid",
+      "name": "Neha",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    }
+  ],
+  "wedding_members": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000065"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "user_id": {
+        "$oid": "000000000000000000000001"
+      },
+      "role": "admin",
+      "status": "active",
+      "joined_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000066"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "user_id": {
+        "$oid": "000000000000000000000002"
+      },
+      "role": "admin",
+      "status": "active",
+      "joined_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000067"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "user_id": {
+        "$oid": "000000000000000000000003"
+      },
+      "role": "manager",
+      "status": "active",
+      "joined_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000068"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "user_id": {
+        "$oid": "000000000000000000000004"
+      },
+      "role": "member",
+      "status": "active",
+      "joined_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    }
+  ],
+  "weddings": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "slug": "gati-ranjana-demo",
+      "couple": {
+        "partner1_name": "Gati",
+        "partner2_name": "Ranjana"
+      },
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "wedding_date": {
+        "$date": "2027-02-19T13:30:00Z"
+      },
+      "timezone": "Asia/Kolkata",
+      "budget_paise": {
+        "$numberLong": "50000000"
+      },
+      "currency": "INR",
+      "status": "active",
+      "settings": {
+        "site_public": false
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "city": "Udaipur"
+    }
+  ],
+  "events": [
+    {
+      "_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Haldi",
+      "event_type": "haldi",
+      "date": {
+        "$date": "2027-02-17T04:30:00Z"
+      },
+      "venue": {
+        "name": "Marigold Courtyard",
+        "address": "Udaipur"
+      },
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "status": "active",
+      "meal_rate_paise": {
+        "$numberLong": "60000"
+      },
+      "last_shared_count": 42,
+      "catering_task_id": {
+        "$oid": "0000000000000000000001f5"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000000ca"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Mehndi",
+      "event_type": "mehndi",
+      "date": {
+        "$date": "2027-02-17T10:00:00Z"
+      },
+      "venue": {
+        "name": "Garden Terrace",
+        "address": "Udaipur"
+      },
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000000cb"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Sangeet",
+      "event_type": "sangeet",
+      "date": {
+        "$date": "2027-02-18T13:30:00Z"
+      },
+      "venue": {
+        "name": "Jasmine Hall",
+        "address": "Udaipur"
+      },
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Wedding",
+      "event_type": "wedding",
+      "date": {
+        "$date": "2027-02-19T13:30:00Z"
+      },
+      "venue": {
+        "name": "Lakeside Lawn",
+        "address": "Udaipur"
+      },
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000000cd"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Reception",
+      "event_type": "reception",
+      "date": {
+        "$date": "2027-02-20T12:30:00Z"
+      },
+      "venue": {
+        "name": "Lotus Hall",
+        "address": "Udaipur"
+      },
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f5"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "title": "Confirm the Haldi menu",
+      "assigned_to": {
+        "$oid": "000000000000000000000067"
+      },
+      "due_date": {
+        "$date": "2026-12-27T12:30:00Z"
+      },
+      "priority": "high",
+      "status": "in_progress",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f6"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "title": "Approve the flowers",
+      "assigned_to": {
+        "$oid": "000000000000000000000068"
+      },
+      "due_date": {
+        "$date": "2026-12-30T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "todo",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f7"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "title": "Book airport pickups",
+      "assigned_to": {
+        "$oid": "000000000000000000000065"
+      },
+      "due_date": {
+        "$date": "2027-01-03T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "todo",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f8"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cb"
+      },
+      "title": "Review the ceremony music",
+      "assigned_to": {
+        "$oid": "000000000000000000000066"
+      },
+      "due_date": {
+        "$date": "2027-01-05T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "todo",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001f9"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cb"
+      },
+      "title": "Choose a Sangeet venue",
+      "assigned_to": {
+        "$oid": "000000000000000000000066"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001fa"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "title": "Confirm the wedding date",
+      "assigned_to": {
+        "$oid": "000000000000000000000065"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001fb"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "title": "Book the photographer",
+      "assigned_to": {
+        "$oid": "000000000000000000000066"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001fc"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "title": "Reserve the wedding venue",
+      "assigned_to": {
+        "$oid": "000000000000000000000065"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001fd"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "title": "Shortlist caterers",
+      "assigned_to": {
+        "$oid": "000000000000000000000067"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001fe"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "title": "Prepare the guest list",
+      "assigned_to": {
+        "$oid": "000000000000000000000068"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000001ff"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "title": "Check family travel dates",
+      "assigned_to": {
+        "$oid": "000000000000000000000067"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000200"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "title": "Select invitation design",
+      "assigned_to": {
+        "$oid": "000000000000000000000065"
+      },
+      "due_date": {
+        "$date": "2026-12-23T12:30:00Z"
+      },
+      "priority": "medium",
+      "status": "completed",
+      "created_by": {
+        "$oid": "000000000000000000000001"
+      },
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    }
+  ],
+  "guests": [
+    {
+      "_id": {
+        "$oid": "00000000000000000000012c"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Sharma family",
+      "adults": 3,
+      "children": 1,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000012d"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Rao family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000012e"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Mehta family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000012f"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Iyer family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000130"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Khan family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000131"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Patel family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000132"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Joshi family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000133"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Menon family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000134"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Kapoor family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000135"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Das family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000136"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Verma family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000137"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Nair family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000138"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Jain family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000139"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Chopra family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000013a"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Shah family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000013b"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Singh family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000013c"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Bose family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000013d"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Reddy family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000013e"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Gupta family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000013f"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Roy family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000140"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Sinha family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000141"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Naidu family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000142"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Kulkarni family",
+      "adults": 4,
+      "children": 0,
+      "side": "both",
+      "status": "active",
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    }
+  ],
+  "event_attendance": [
+    {
+      "_id": {
+        "$oid": "0000000000000000000003e9"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012c"
+      },
+      "invited_count": 3,
+      "adults": 2,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000003ec"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012c"
+      },
+      "invited_count": 4,
+      "adults": 3,
+      "children": 1,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000003f3"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012d"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000003f6"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012d"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000003fd"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012e"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000400"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012e"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000407"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012f"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000040a"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000012f"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000411"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000130"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000414"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000130"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000041b"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000131"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000041e"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000131"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000425"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000132"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000428"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000132"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000042f"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000133"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000432"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000133"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000439"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000134"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000043c"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000134"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000443"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000135"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000446"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000135"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000044d"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000c9"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000136"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000450"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000136"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000045a"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000137"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000464"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000138"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000046e"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000139"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000478"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000013a"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000482"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000013b"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "00000000000000000000048c"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000013c"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "000000000000000000000496"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000013d"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000004a0"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000013e"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000004aa"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "00000000000000000000013f"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000004b4"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000140"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000004be"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000141"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "0000000000000000000004c8"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "event_id": {
+        "$oid": "0000000000000000000000cc"
+      },
+      "guest_id": {
+        "$oid": "000000000000000000000142"
+      },
+      "invited_count": 4,
+      "adults": 4,
+      "children": 0,
+      "rsvp_status": "accepted",
+      "status": "active",
+      "responded_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    }
+  ],
+  "expenses": [
+    {
+      "_id": {
+        "$oid": "000000000000000000000259"
+      },
+      "wedding_id": {
+        "$oid": "000000000000000000000064"
+      },
+      "name": "Photography booking",
+      "category": "photography",
+      "kind": "standard",
+      "amount_paise": {
+        "$numberLong": "4000000"
+      },
+      "currency": "INR",
+      "status": "active",
+      "payments": [
+        {
+          "payment_id": "deposit-01",
+          "amount_paise": {
+            "$numberLong": "1000000"
+          },
+          "paid_at": {
+            "$date": "2026-12-28T06:00:00Z"
+          },
+          "paid_by": {
+            "$oid": "000000000000000000000001"
+          }
+        }
+      ],
+      "expense_date": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "version": 1,
+      "created_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-28T06:00:00Z"
+      }
+    }
+  ],
+  "member_invitations": [],
+  "invitation_designs": [],
+  "public_links": [],
+  "notifications": []
+}

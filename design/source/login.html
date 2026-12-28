@@ -1,0 +1,46 @@
+<main class="login">
+  <header class="loginBar">
+    <a class="brand" href="Home.html"><img src="assets/mark.svg" alt="">Make My Marriage</a>
+    <a class="back" href="Home.html"><span data-symbol="left"></span>Back to home</a>
+  </header>
+  <section class="loginBox" aria-labelledby="welcome">
+    <div id="methods">
+      <h1 id="welcome">Welcome<em>.</em></h1>
+      <p>Sign in or create an account to plan together.</p>
+      <button class="google" type="button" id="google">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.76h3.57c2.09-1.92 3.28-4.75 3.28-8.08Z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.67l-3.57-2.76c-.98.66-2.23 1.05-3.71 1.05-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0012 23Z"/>
+          <path fill="#FBBC05" d="M5.84 14.09a6.61 6.61 0 010-4.18V7.07H2.18a11 11 0 000 9.86Z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.64l3.15-3.15C17.45 2.09 14.96 1 12 1A11 11 0 002.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38Z"/>
+        </svg>
+        Continue with Google
+      </button>
+      <div class="divider">or</div>
+      <form id="emailForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" maxlength="200" name="email" placeholder="you@example.com" autocomplete="email" required pattern=".+@.+\..+">
+        <button class="primary loginBtn" type="submit">Continue with email <span data-symbol="right"></span></button>
+      </form>
+    </div>
+    <div id="verify" hidden>
+      <h1 id="verifyTitle">Check your <em>email.</em></h1>
+      <p>Use the six-digit code for <b id="target"></b>.</p>
+      <div class="previewCode">Preview code <strong id="codeDemo"></strong></div>
+      <form id="codeForm">
+        <label for="code">One-time code</label>
+        <input id="code" placeholder="000000" inputmode="numeric" maxlength="6" required pattern="[0-9]{6}" autocomplete="one-time-code">
+        <button class="primary loginBtn">Verify and continue <span data-symbol="right"></span></button>
+      </form>
+      <div class="choices"><button class="link" id="different">Change email</button><button class="link" id="resend">Get a new code</button></div>
+    </div>
+    <div id="googleDemo" hidden>
+      <h1 id="googleTitle">Google <em>preview.</em></h1>
+      <p>In the app, Google will verify the account you choose. This preview uses a local test identity.</p>
+      <button class="primary loginBtn" id="acceptGoogle">Preview successful sign-in <span data-symbol="right"></span></button>
+      <button class="link" id="other">Use another method</button>
+    </div>
+    <div id="loginError" role="alert"></div>
+    <small class="smallNote"><span data-symbol="lock"></span>Design preview · No emails or Google requests</small>
+  </section>
+</main>

@@ -1,0 +1,29 @@
+{
+  "name": "make-my-marriage",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "db": "node scripts/mongo.mjs",
+    "dev": "next dev web -H 127.0.0.1",
+    "build": "next build web",
+    "start": "next start web -H 127.0.0.1",
+    "test:browser": "node checks/app.mjs",
+    "test:design": "node checks/browser.cjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "mongodb-memory-server-core": "12.1.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}

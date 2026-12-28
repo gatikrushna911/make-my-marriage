@@ -1,0 +1,89 @@
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+a.brand,a.back,.smallNote [data-symbol],.loginBtn [data-symbol]{display:inline-flex;align-items:center}
+.loginBar{z-index:2}
+.loginBox {width:min(100%,414px)}
+.loginBox p{margin:12px 0 26px;color:var(--muted);line-height:1.55;font-size:1.045rem;letter-spacing:-.014em;text-wrap:balance;overflow-wrap:anywhere}
+.loginBox h1{font-size:clamp(3.6rem,min(5.2vw,8.6svh),4.6rem)}
+.loginBox h1 em{font-size:.92em}
+#methods h1 em{color:#ab7943}
+.login .google,.login input,.login .loginBtn{width:100%;height:51px;border-radius:30px;font-weight:600;font-size:1rem}
+.login .google{border:1px solid #afbfb6;background:#fffffff2;gap:12px}
+.login .google:hover{border-color:#316f59;background:#f5faf5}
+.login input{border-radius:12px;font-weight:400;padding-inline:16px;text-align:left;margin:8px 0 18px}
+.login form label{display:block;text-align:left;margin:0;font-size:.93rem}
+.divider{display:flex;align-items:center;gap:15px;color:#65776d;margin:20px 0;font-size:.91rem}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#d5dcd3}
+#verify h1,#googleDemo h1{font-size:clamp(2.3rem,4vw,3.4rem)}
+#code{font-size:1.38rem;letter-spacing:.35em;text-align:center}
+.previewCode{background:#eaf1e9;padding:13px 17px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;margin:16px 0 20px;color:var(--green);font-size:.92rem}
+.previewCode strong{letter-spacing:.13em}
+.choices{display:flex;justify-content:space-between;margin-top:8px}
+#other{margin-top:10px}
+.login .smallNote{font-size:.835rem;text-align:center;gap:6px}
+.loginBox .link{font-size:.91rem}
+.setup{height:100dvh;overflow:auto;position:relative;isolation:isolate;background:var(--paper);padding-bottom:84px}
+.setup:before{position:fixed;content:"";inset:auto 0 0;z-index:-1;height:min(51vw,60svh);background:linear-gradient(var(--paper),transparent 36%),url('assets/lake.webp') center bottom/100% 100% no-repeat}
+.setup .loginBar{position:relative}
+.choicePanel{width:min(92%,550px);margin:clamp(28px,5svh,70px) auto 0;text-align:center}
+.choicePanel h1{font-size:clamp(2.75rem,5vw,4rem)}
+.choicePanel>p{color:var(--muted);line-height:1.5;margin:12px auto 26px;max-width:390px}
+.optionCard{width:100%;border:1px solid #d9e2d7;border-radius:17px;background:#ffffffed;padding:20px;text-align:left;justify-content:flex-start;gap:15px;margin-bottom:12px;box-shadow:0 6px 24px #15261f05}
+.optionCard:hover{border-color:#628976;background:#fbfffc}
+.optionCard .statIcon{height:44px;width:44px;border-radius:14px}
+.optionCard b{font-size:1.08rem}.optionCard small{font-size:.93rem}
+.choicePanel>.link{margin-top:10px;padding:0 15px;border-radius:28px;background:#faf9f3ed}
+.welcomeBox{background:#fff;border:1px solid #d7e0d6;box-shadow:0 16px 52px #14362c0b;padding:24px;border-radius:20px}
+.welcomeBox h2{font-size:2rem}.welcomeBox p{color:var(--muted);margin:10px auto 20px;line-height:1.5;overflow-wrap:anywhere}
+.welcomeBox .primary{width:100%}.welcomeBox .link{margin-top:8px}
+.setup .choicePanel.formPanel{margin-top:14px}
+.formPanel h1{font-size:2.8rem}
+.formPanel form{text-align:left}.formPanel .link{margin-top:10px}
+.checkEvents{border:0;padding:0;margin:18px 0 4px}.checkEvents legend{font-size:.92rem;font-weight:600;margin-bottom:9px}.checkEvents div{display:flex;gap:8px 14px;flex-wrap:wrap}.checkEvents label{display:flex;align-items:center;font-weight:400;margin:0}
+.checkEvents input{min-height:0;width:17px;height:17px;accent-color:var(--green);margin:0}
+.error[role=alert]:empty{display:none}
+.dashboard .banner h1{overflow-wrap:anywhere}
+.dashboard .banner h1.long{font-size:clamp(1.6rem,3.1vw,3.2rem)}
+.dashboard .banner h1.longer{font-size:clamp(1.23rem,2.4vw,2.35rem)}
+.tools .profile>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;max-width:100px;white-space:nowrap}
+.popover>b,.team b,.line span{overflow-wrap:anywhere}
+.joined{display:flex;gap:10px;align-items:center}
+.sampleMark{font-weight:600;font-size:.76rem;color:#546c63}
+.inviteText{font-size:.895rem;color:var(--muted);line-height:1.5}
+.invites{padding-top:10px}
+.inviteItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0}
+.inviteItem .link,.danger{color:#943c26}
+.team b{flex:1}
+.helper .barIn nav{position:static;height:auto;border:0;width:auto;background:transparent}
+.helper .navLink{min-height:43px}
+.helper .navLink[aria-current]:after{bottom:0}
+.helper .content{max-width:1000px}
+.helper .viewTitle>span{font-size:.9rem;color:var(--muted)}
+.helper .row .mainCell{flex:1}
+.helper .row>.link{font-size:.82rem}
+.helper .row .due{white-space:normal;text-align:right}
+.helper .banner{margin-bottom:0}
+.helper .tools .profile{padding-inline:10px}
+.helper .tools .profile span:nth-child(2){display:inline}
+.helper .roleInfo{margin:16px 0;color:var(--muted);font-size:.93rem}
+@media(max-height:790px){.login{padding-top:86px;padding-bottom:119px}.loginBox p{margin-bottom:21px}.divider{margin:16px 0}.loginBox h1{font-size:3.7rem}}
+@media(max-width:860px){.login{padding-top:100px;padding-bottom:min(24svh,209px)}.choicePanel{margin-top:24px}.helper .barIn nav{display:none}}
+@media(max-width:620px){
+ .loginBox{max-width:372px}.loginBox h1{font-size:clamp(2.65rem,13.5vw,3.5rem)}
+ .loginBox p{font-size:.955rem;margin-bottom:22px}.login .smallNote{font-size:.765rem}
+ .login{padding:95px 21px min(42vw,20svh)}.login:before{height:min(52vw,23svh)}
+ .login .google,.login input,.login .loginBtn{font-size:.96rem;height:49px}
+ .choicePanel{margin-top:clamp(18px,6svh,56px)}.choicePanel h1{font-size:2.5rem}.choicePanel>p{font-size:.94rem}
+ .optionCard{gap:11px;padding:16px 13px}.optionCard .statIcon{width:36px;height:36px}
+ .optionCard small{font-size:.86rem}.welcomeBox{padding:17px}.formPanel h1{font-size:2rem}
+ .helper .tools .profile span:nth-child(2){display:none}
+ .banner h1.long{font-size:1.5rem}.banner h1.longer{font-size:1.17rem}
+ .subline span:nth-child(2){max-width:105px;overflow-wrap:anywhere}
+}
+@media(max-width:355px){.login{padding-inline:16px}.login .smallNote{font-size:.71rem}.subline span:nth-child(2){max-width:80px}}
+@media(max-height:620px){.login{padding:70px 17px 94px}.login:before{height:112px}.loginBox h1{font-size:2.6rem}.loginBox p{margin:7px 0 15px}.divider{margin:11px 0}.login .smallNote{margin-top:11px}.login .google,.login input,.login .loginBtn{height:45px;min-height:45px}}
+
+@media(max-width:370px){.profile.tool>svg:first-child{display:none}.profile.tool{font-size:.8rem}.tools .bell.tool{width:29px}.bell i{right:2px}}
+@media(max-height:735px){.setup .choicePanel{margin-top:16px}.choicePanel>p{margin-bottom:18px}.setup:before{height:min(40vw,43svh)}}
+@media(max-width:740px){.setup:before{height:min(47vw,26svh)}}
+

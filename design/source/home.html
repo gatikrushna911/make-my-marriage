@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f3">
+<title>Make My Marriage · Plan your wedding together</title>
+<meta name="description" content="A shared wedding planner for Indian families. Organise each ceremony, keep track of RSVPs and manage expenses together.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+
+<style>:root{--paper:#faf9f3;--ink:#162f2a;--green:#184e41;--jade:#286953;--muted:#586964;--line:#dfe5df;--tint:#e3efe8;--gold:#996b36;--serif:"Times New Roman",Times,serif;--sans:"Segoe UI", -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-family:var(--sans);background:var(--paper);scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure{margin:0}
+body{font-size:1rem;line-height:1.5;background:var(--paper);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{padding:0;background:none;text-align:left;border:0;cursor:pointer}
+button:disabled{cursor:default;opacity:.44}
+button:not(:disabled),a,summary{transition:background-color .2s,box-shadow .2s,border-color .2s,color .2s,transform .2s}
+:focus-visible{outline:3px solid #48896e;outline-offset:4px}
+.skip{position:absolute;left:10px;top:-100px;background:#fff;padding:14px;z-index:10}
+.skip:focus{top:12px}
+svg{width:1.25rem;height:1.25rem;flex:none;vertical-align:middle}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.047em;line-height:1.04}
+h1 em,h2 em{font-family:var(--serif);font-weight:400;color:var(--jade);letter-spacing:-.054em}
+header{position:relative;z-index:5}
+.bar,.area{width:min(88%,1220px);margin-inline:auto}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(78px,6.7vw,102px)}
+.wordmark{display:inline-flex;align-items:center;gap:10px;width:max-content;font:600 1.46rem/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.055em;color:#183e34;white-space:nowrap}
+.wordmark img{display:block;width:43px;height:auto}
+#nav,.tools,.actions,.btn,.quiet,.meta,.people,.cap,.row,.controls,.inline,.left{display:flex;align-items:center}
+#nav{gap:clamp(30px,3.2vw,52px)}
+#nav a,.tools{font-weight:500;font-size:.955rem;letter-spacing:-.015em}
+#nav a{padding:12px 0}
+#nav a:hover,.quiet:hover,footer a:last-of-type:hover{text-decoration:underline;text-underline-offset:5px}
+.tools{justify-self:end;gap:14px}
+#menu{display:none}
+.btn{display:inline-flex;border-radius:99px;border:1px solid transparent;gap:10px;justify-content:center;min-height:53px;font-size:1rem;line-height:1.25;font-weight:600;letter-spacing:-.018em;padding:13px 29px;white-space:nowrap;text-align:center}
+.dark{background:var(--green);color:#fff}
+.dark:hover{background:#103a31;box-shadow:0 4px 12px #174c4024}
+.small{min-height:43px;font-size:.92rem;padding:11px 23px}
+.ghost{background:#fffef8b3;border-color:#91a098;color:var(--ink)}
+.ghost:hover{border-color:var(--green);background:white}
+.hero{position:relative;isolation:isolate;text-align:center;padding:clamp(38px,3.6vw,73px) 18px clamp(55px,4.3vw,80px)}
+.art{position:absolute;inset:auto 0 calc(-1 * clamp(112px,10vw,175px));z-index:-1;width:100%;height:clamp(510px,40vw,745px);background:linear-gradient(180deg,var(--paper) 0%,transparent 15%,transparent 92%,#faf9f30a 100%),url(assets/lake.webp) center bottom/100% 100% no-repeat}
+.heroCopy{margin:0 auto}
+h1{font-size:clamp(4rem,6.85vw,7.55rem);line-height:.96;letter-spacing:-.06em;color:#142f29}
+h1 em{display:inline-block;padding-right:.08em}
+.hero p{margin:clamp(20px,1.65vw,32px) auto 0;max-width:29.5em;font-size:clamp(1.08rem,1.34vw,1.28rem);color:#41564e;line-height:1.53;letter-spacing:-.014em;text-wrap:balance}
+.actions{justify-content:center;gap:13px;margin-top:clamp(25px,2.05vw,36px)}
+.actions .dark{padding-inline:34px}
+.actions .ghost{padding-inline:24px 28px}
+.actions svg{width:19px;height:19px}
+#features{position:relative;width:min(76.5%,1080px);margin:0 auto;scroll-margin-top:40px}
+.glass{background:#ffffff94;border-radius:27px;box-shadow:0 28px 62px -22px #123b3128,0 7px 24px #223f3112,inset 0 0 0 1px #ffffffb0;backdrop-filter:blur(12px);padding:8px}
+.planner{border-radius:20px;overflow:hidden;display:grid;grid-template-columns:18.9% 1fr;background:#fff;color:var(--ink);border:1px solid #173e331a;box-shadow:0 1px 5px #16372c0d;min-height:466px}
+.sidebar{border-right:1px solid var(--line);background:#f7f9f6;display:flex;flex-direction:column;padding:26px 14px 22px}
+.demoLabel,.kicker{font-size:.75rem;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;font-weight:650;color:#64776f}
+.demoLabel{padding:4px 0 0 13px;margin-bottom:19px;letter-spacing:.095em}
+#switcher{display:grid;gap:6px}
+.side{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:44px;font-weight:500;font-size:.93rem;color:#54645e;border-radius:9px;letter-spacing:-.01em}
+.side svg,.quiet svg{width:18px;height:18px}
+.side[aria-pressed=true]{background:#dfece5;color:#154e3c;font-weight:600}
+.side:not([aria-pressed=true]):hover,.metric:hover,.icon-btn:hover{background:#f0f4f0}
+.quiet{font-weight:600;font-size:.89rem;gap:7px;color:var(--jade);white-space:nowrap;min-height:36px}
+#change{margin-top:auto;margin-left:13px;font-size:.875rem;color:var(--muted);font-weight:500}
+.workspace{padding:clamp(21px,2.1vw,34px);min-width:0}
+#weddingHead,.cap,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#weddingHead{margin-bottom:24px}
+#weddingHead>div:first-child{min-width:0}
+#weddingHead h2{font-size:clamp(1.84rem,2.3vw,2.38rem);line-height:1.1;color:var(--ink);overflow-wrap:anywhere}
+.meta{margin-top:7px;font-size:.875rem;color:#607069;gap:7px;flex-wrap:wrap;line-height:1.35}
+.meta svg{width:15px;height:15px}
+.meta i{height:13px;width:1px;background:var(--line);margin:0 5px}
+.people{padding:4px 0 4px 10px;flex-shrink:0}
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e4eee6;color:#285d4e;font-size:.81rem;font-weight:600;flex:none}
+.people .av{margin-left:-7px;border:2px solid #fff;width:37px;height:37px}
+.av.v1{background:#f6e7d7;color:#814f2b}
+.av.v2{background:#e5e5f5;color:#4d5073}
+.av.v3{background:#dae9f0;color:#355c72}
+.people .plus{background:#fff;color:#426c5e;border:1px dashed #829e94;margin-left:6px;width:32px;height:32px}
+.people:hover .plus{background:var(--tint)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{display:flex;flex-direction:column;gap:12px;padding:16px 15px 17px;min-width:0;border:1px solid var(--line);border-radius:14px;width:100%}
+.metric span{display:flex;gap:7px;align-items:center;font-size:.89rem;font-weight:500;color:#45584f;white-space:nowrap;letter-spacing:-.015em}
+.metric b{font-size:1.65rem;line-height:1.06;letter-spacing:-.045em;font-weight:600}
+.metric b small{font-size:1rem;font-weight:400;color:#68756f}
+.metric svg{width:18px;height:18px;color:var(--jade)}
+.metric:nth-child(2) svg{color:#88603d}
+.metric:nth-child(3) svg{color:#76618d}
+.metric:nth-child(4) svg{color:#476884}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}
+.duo>div{min-width:0}
+.cap{margin-bottom:5px;min-height:38px}
+.cap h4,.replyCard h4{font-size:1.04rem;letter-spacing:-.026em;font-weight:600}
+.row{font-size:.92rem;line-height:1.35;border-top:1px solid #e8ede8;padding:12px 0;min-height:59px}
+.row:first-child{border:0}
+.left{gap:12px;min-width:0}
+.row b,.replyCard b{font-weight:600}
+.row .left>div,.task span{overflow-wrap:anywhere}
+.row small,.note{display:block;font-size:.83rem;color:#62736b;margin-top:3px;font-weight:400}
+.when{display:grid;place-items:center;align-content:center;min-width:43px;min-height:45px;line-height:1.03;background:#f6eddc;border-radius:9px;color:#845927;gap:2px}
+.when b{font-size:1rem}
+.when span{font-size:.75rem;letter-spacing:.035em;text-transform:uppercase}
+.when.h1{background:#e2eee3;color:#31644d}.when.h2{background:#e8e7f5;color:#65557f}.when.h3{background:#e3eef2;color:#38626e}
+.task{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:36px}
+input[type=checkbox]{margin:0;accent-color:var(--green);width:18px;height:18px;flex:none;cursor:pointer}
+.task input:checked+span{text-decoration:line-through;color:var(--muted)}
+.caption{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:23px;font-size:.93rem;color:var(--muted);text-align:center}
+.caption svg{width:17px}
+.caption button{text-decoration:underline;text-underline-offset:3px}
+.notice{border-radius:12px;background:#f1f6f2;border:none;padding:13px 16px;margin:12px 0}
+.tag{font-size:.82rem;padding:4px 10px;border-radius:99px;background:#eef4ef;color:var(--green);white-space:nowrap}
+.mini{padding:8px 15px;font-size:.88rem;min-height:38px}
+.amt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+#contents{min-height:300px}
+.controls{gap:8px}
+.stepbtn,.icon-btn{height:34px;width:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:#fff;flex:none}
+.stepbtn:not(:disabled):hover{background:var(--tint)}
+.stepbtn svg,.icon-btn svg{width:16px;height:16px}
+.controls strong{min-width:22px;text-align:center;font-weight:600}
+.minilabel{font-size:.875rem;color:var(--muted)}
+.balance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 0;gap:10px}
+.balance strong{display:block;font-size:1.3rem;letter-spacing:-.03em}
+.empty{display:grid;place-items:start;gap:12px;border-top:1px solid var(--line);padding:20px 0;color:var(--muted)}
+
+#how,#faq,.exampleGrid{max-width:1080px}
+#how{padding:118px 0 102px}
+.flowHead{text-align:center}
+.kicker{color:#376e5f;margin-bottom:17px;letter-spacing:.15em}
+h2{font-size:clamp(2.8rem,4.1vw,4.1rem);text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:66px}
+.steps article{position:relative}
+.steps [data-icon]{color:var(--green);height:48px;width:48px;border-radius:50%;background:#e1ece4}
+.steps [data-icon] svg{width:23px;height:23px}
+.steps article:not(:last-child):after{content:"";position:absolute;top:23px;left:69px;right:-12%;height:1px;background:#c2d1c7}
+h3{font-size:1.88rem;letter-spacing:-.045em;margin:23px 0 12px}
+.steps p,.explain,details p,dialog p{color:var(--muted);line-height:1.65}
+#example{background:#e8f1eb}
+.exampleGrid,#faq{display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:8%;padding:94px 0}
+.exampleGrid h2,#faq h2{font-size:clamp(2.45rem,3.75vw,3.65rem)}
+.explain{max-width:420px;margin-top:24px;font-size:1.06rem}
+.replyCard{padding:28px 32px;border-radius:20px;background:white;box-shadow:0 18px 48px -20px #1b453332}
+.replyCard .row{font-size:1rem;padding:17px 0}
+.replyCard .cap{margin-bottom:18px}
+.replyCard .cap h4{font:normal 1.73rem var(--serif);letter-spacing:-.035em}
+.replyCard .notice{margin-bottom:0;font-size:.93rem;flex-wrap:wrap;gap:10px}
+#faq{align-items:start;grid-template-columns:.83fr 1.17fr;padding:108px 0}
+details{border-bottom:1px solid #d4dbd4}
+summary{list-style:none;padding:21px 35px 21px 0;display:flex;position:relative;cursor:pointer;font-size:1.1rem;font-weight:550;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary:after,summary:before{content:"";position:absolute;right:2px;top:50%;width:15px;height:1.5px;background:var(--green)}
+details:not([open]) summary:before{transform:rotate(90deg)}
+details p{padding:0 16px 23px 0}
+.closing{text-align:center;padding:58px 15px 145px;background:linear-gradient(var(--paper),transparent 45%),url(assets/lake.webp) center 86%/100% auto no-repeat}
+.closing .btn{margin-top:30px}
+footer.area{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:32px 0;font-size:.9rem}
+footer .wordmark{font-size:1.18rem}
+footer .wordmark img{width:34px}
+footer span{color:var(--muted)}
+dialog{border:0;padding:30px 34px 34px;width:min(94vw,472px);border-radius:23px;box-shadow:0 22px 100px #10292142;color:var(--ink);max-height:90dvh}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:rgba(14,33,28,.43);backdrop-filter:blur(4px)}
+dialog h2{font-size:2.25rem;margin:0}
+dialog p{font-size:.93rem;margin-bottom:7px}
+dialog .cap{margin-bottom:16px}
+dialog form{display:grid;gap:16px}
+dialog label,legend{display:grid;gap:6px;font-weight:600;font-size:.91rem}
+dialog form input:not([type=checkbox]),dialog select{display:block;width:100%;min-width:0;background:white;border:1px solid #cbd5ce;border-radius:10px;padding:11px 13px;font-size:1rem;font-weight:400}
+dialog select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M4 7L9 12L14 7' fill='none' stroke='%23234539' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px}
+dialog .btn{width:100%;margin-top:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.choices label{display:flex;align-items:center;gap:6px;font-weight:400;border-radius:10px;padding:8px 10px;background:#f0f5ef;cursor:pointer}
+#toast{z-index:10;position:fixed;bottom:20px;left:50%;transform:translate(-50%,14px);border-radius:12px;font-size:.91rem;color:white;background:var(--ink);padding:12px 19px;opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;width:max-content;max-width:90%}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1900px){.art{height:770px}}
+@media(max-width:1190px){
+ #features{width:84%}.metrics{gap:8px}.metric{padding:14px 12px}.metric span{font-size:.88rem}
+ .duo{gap:20px}.side{padding:11px;gap:9px}.sidebar{padding-inline:11px}
+ .demoLabel{font-size:.75rem;letter-spacing:.07em;padding-left:9px}.art{height:475px}
+}
+@media(max-width:1010px){
+ .bar,.area{width:91%}#features{width:90%}.art{height:430px;bottom:-83px}.hero{padding-top:41px;padding-bottom:68px}.hero p{max-width:26em}
+ .wordmark{font-size:1.28rem;gap:7px}.wordmark img{width:38px}#nav{gap:20px}#nav a{font-size:.9rem}
+ .bar{grid-template-columns:auto 1fr auto}#nav{justify-self:center}
+ .planner{grid-template-columns:160px 1fr}.metric span{white-space:normal;line-height:1.25}.metric{gap:10px;justify-content:space-between}.metric b{font-size:1.38rem}
+ .metric span svg{width:16px}.exampleGrid,#faq{gap:4%}.replyCard{padding:22px}
+ .closing{padding:54px 15px 99px;background-position:center bottom}
+}
+@media(max-width:875px){
+ .planner{display:block}.sidebar{display:flex;flex-direction:row;padding:0 17px;border-bottom:1px solid var(--line);border-right:0;justify-content:space-between}.demoLabel{display:none}
+ #switcher{display:flex;gap:2px}.side{padding:12px 11px;border-radius:0;min-height:52px;font-size:.875rem}.side[aria-pressed=true]{background:transparent;box-shadow:inset 0 -2px 0 var(--green)}
+ #change{margin:0 0 0 auto;font-size:.85rem;gap:6px}#change svg{width:15px}
+ .hero p{max-width:24em}.hero{padding-bottom:96px}.art{height:380px;bottom:-55px}
+ .steps{gap:4%}.steps article:not(:last-child):after{right:-6%}
+ .exampleGrid,.steps,#faq{grid-template-columns:1fr;gap:32px}.steps{margin:42px auto 0;max-width:590px}
+ .steps article{padding-left:65px}.steps [data-icon]{position:absolute;top:0;left:0}.steps article:not(:last-child):after{display:none}.steps h3{margin-top:0}
+ #faq h2 br,.exampleGrid h2 br{display:none}#faq em:before,.exampleGrid em:before{content:' '}.explain{max-width:unset;margin-top:17px}.exampleGrid,#faq{max-width:575px}
+ .exampleGrid,#faq,#how{padding:70px 0}
+}
+@media(max-width:740px){
+ .bar{height:72px;display:flex;justify-content:space-between}.tools{gap:11px}#menu{display:flex;align-items:center;justify-content:center;min-height:44px;width:30px}
+ #menu svg{width:24px;height:24px}
+ #nav{display:none;position:absolute;z-index:3;top:68px;left:4%;width:92%;background:white;border-radius:14px;padding:12px;box-shadow:0 15px 30px #1d382c21}
+ #nav.open{display:grid;gap:1px}#nav a{font-size:1rem;padding:12px;border-radius:8px}
+ #nav a:hover{background:var(--tint);text-decoration:none}.tools .btn{padding:9px 16px;font-size:.875rem;min-height:39px}
+ .hero{padding-top:45px;padding-bottom:129px}.art{height:320px;bottom:-36px}.hero h1{font-size:clamp(2.65rem,8.95vw,4rem)}.hero p{font-size:1.035rem;max-width:21em;line-height:1.55}
+ #switcher{width:100%;justify-content:space-between;gap:0}.side{font-size:.875rem;line-height:1.25;padding:12px 6px}
+ .side svg{display:none}#change{display:none}
+ #features{width:94%;scroll-margin-top:14px}.workspace{padding:19px}.glass{padding:5px;border-radius:21px}.planner{border-radius:17px}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:14px}
+ .duo{grid-template-columns:1fr;gap:12px}.duo .row{gap:9px}.caption{max-width:92%;margin:18px auto 0;font-size:.875rem;flex-wrap:wrap;gap:4px 7px}.caption svg{display:none}
+ .caption button{min-height:38px}
+ .people .av{width:32px;height:32px;font-size:.77rem}.people .av:nth-child(n+3):not(.plus){display:none}
+ #weddingHead h2{font-size:1.72rem}#weddingHead{margin-bottom:18px;gap:5px}.meta{gap:6px;font-size:.815rem}
+ .closing{padding:45px 15px 94px;background-size:100% 84%;background-position:bottom}
+ .closing h2{font-size:2.5rem}footer.area{flex-wrap:wrap}footer span{order:3;width:100%}
+}
+@media(max-width:540px){
+ .bar,.area{width:91%}.wordmark{gap:6px;font-size:1.12rem}.wordmark img{width:32px}
+ .hero{padding:41px 8px 137px}.hero h1{font-size:10.78vw;line-height:1.01;letter-spacing:-.058em}
+ .hero p{margin-top:19px;font-size:1rem;max-width:21em;padding:0 8px;text-wrap:pretty}
+ .actions{gap:10px;margin-top:24px}.actions .btn{font-size:.935rem;min-height:48px;padding:11px 21px;gap:7px}.actions svg{width:16px;height:16px}
+ .tools .btn{font-size:.825rem;padding:8px 13px;min-height:36px}.tools{gap:6px}
+ .art{height:calc(44vw + 44px);bottom:-20px}
+ .sidebar{padding:0 9px}.side{font-size:.875rem;padding:12px 4px;letter-spacing:-.028em;min-height:45px}
+ .workspace{padding:18px 14px}.row{font-size:.875rem}.notice{flex-wrap:wrap}.metric{padding:12px 11px}
+ .meta{gap:4px 6px}.meta svg{width:13px;height:13px}.meta i{display:none}.meta span{display:inline-flex;align-items:center;gap:5px}
+ #weddingHead h2{font-size:1.48rem}.people{padding-left:0}.people .plus{width:28px;height:28px}
+ .people .av{width:29px;height:29px}.people .av svg{width:16px}
+ h2{font-size:2.35rem}.flowHead h2 em{display:block}.steps article{padding-left:54px}.steps [data-icon]{height:40px;width:40px}
+ .steps h3{font-size:1.6rem;margin-bottom:8px}.steps p{font-size:1rem}.steps{gap:28px}
+ .exampleGrid,#faq,#how{padding:62px 0}.exampleGrid h2,#faq h2{font-size:2.4rem}.explain{font-size:1rem}
+ #faq{gap:17px}.kicker{margin-bottom:12px}
+ .replyCard{padding:20px}.replyCard .cap h4{font-size:1.47rem}.replyCard .row{font-size:.93rem}
+ summary{font-size:1rem;padding-block:18px}
+ .balance strong{font-size:1rem}.balance{gap:6px}.balance .minilabel{font-size:.785rem}
+ .row .minilabel{font-size:.825rem}.left{gap:8px}.row{gap:8px}.controls{gap:5px}
+ .tag{font-size:.78rem}dialog{padding:24px 20px}dialog h2{font-size:2rem}
+ .closing{padding:22px 15px 110px;background-size:100% 64%}.closing h2 em{display:block}
+ .closing .btn{margin-top:20px}
+ .cap h4{font-size:1rem}
+}
+@media(max-width:370px){
+ .bar{width:94%}.wordmark{font-size:1.01rem}.wordmark img{width:28px}.tools .btn{padding:8px 10px}
+ .side{font-size:.79rem}.hero p{font-size:.96rem}.actions .btn{padding-inline:16px;font-size:.878rem}
+ .workspace{padding-inline:11px}.sidebar{padding:0 6px}.metric{padding:11px 8px}.metric span{font-size:.81rem}
+ .meta{max-width:188px}.people .av:nth-child(2){display:none}.controls strong{min-width:15px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.meta span{display:inline-flex;align-items:center;gap:5px}.caption .quiet{display:none}
+@media(max-width:740px){.caption .quiet{display:inline-flex}.meta{gap:5px 10px}.caption{text-align:center}}
+.caption:has([data-act=remove]) .quiet{display:inline-flex}
+@media(min-width:876px) and (max-width:1300px){.metric span{font-size:.87rem;white-space:normal}.metric{justify-content:space-between}}
+@media(max-width:740px){.row .minilabel{white-space:nowrap}.planner .notice.row{white-space:normal}.steps article:last-child p{margin-bottom:0}}
+
+h1{letter-spacing:-.051em;word-spacing:.045em}
+h1 em{letter-spacing:-.046em;word-spacing:.042em}
+.wordmark{letter-spacing:-.045em}
+.metric b,.amt,.meta span,.row .minilabel{overflow-wrap:anywhere;min-width:0}
+.meta span{min-height:18px}
+.metric b.long{font-size:1.15rem}
+.replyCard .notice .leftover{display:grid;justify-items:start;gap:6px}
+.replyCard .notice .leftover .amt{font-size:.89rem}
+@media(min-width:741px){
+ .actions a.btn{gap:10px}
+}
+@media(min-width:875px) and (max-width:1060px){
+ .workspace{padding:20px}.sidebar{padding-inline:10px}.planner{grid-template-columns:155px 1fr}
+ .metric span{gap:6px}.metric{padding:13px 11px}.metric b{font-size:1.34rem}.duo .row{flex-wrap:wrap}.duo .row .minilabel{font-size:.793rem}
+}
+@media(max-width:540px){
+ .wordmark{letter-spacing:-.05em;font-size:clamp(1rem,4.4vw,1.15rem)}.bar{width:92%}.hero h1{font-size:11.1vw}.hero p{text-wrap:balance;padding:0 6px}
+ .meta span{font-size:.8rem}.actions a.btn{padding-inline:18px}
+ .row:not(.notice) .minilabel{max-width:112px;white-space:normal;text-align:right}
+ .stepbtn{height:38px;width:38px}
+ .replyCard .notice .leftover{display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap}
+ .metric span{white-space:normal}
+}
+@media(max-width:374px){
+ .tools .btn{display:none}.wordmark{font-size:1.08rem}.bar{width:90%}.hero{padding-top:30px}
+ .actions .btn{padding-inline:16px}.metric b{font-size:1.32rem}.workspace .stepbtn{width:30px;height:32px}.workspace .left{overflow-wrap:anywhere}
+}
+@media(max-width:410px){.bar .tools .btn{padding-inline:11px}.bar .wordmark img{width:29px}}
+@media(max-width:1125px) and (min-width:876px){.duo .row .left{flex:1}.duo .row .minilabel{font-size:.795rem}}
+
+
+/* Pin the introduction. Native document scrolling stays available below it. */
+:root{
+ --pin:0px;
+ --reach:min(3vw,3.4svh);
+ --scene-height:min(44vw,calc(var(--pin) + var(--reach) - 41px));
+ scroll-padding-top:var(--top, var(--pin))
+}
+body{overflow-x:visible}
+.mast{position:sticky;top:0;z-index:4;background:var(--paper);isolation:isolate}
+.mast .hero{isolation:auto}
+.intro{position:relative}
+.scenery{position:absolute;inset:0 0 calc(0px - var(--reach));overflow:hidden;z-index:-1;pointer-events:none}
+.scenery .art{height:var(--scene-height);bottom:0;width:100%}
+main,footer{position:relative;z-index:1}
+main{overflow:clip}
+#features{padding-top:10px;scroll-margin-top:0}
+#how,#faq,.closing,footer{background-color:var(--paper)}
+#how,#faq,footer{box-shadow:0 0 0 100vw var(--paper);clip-path:inset(0 -100vw)}
+.closing{background-image:none;padding:40px 15px 78px}
+#how,#faq,.exampleGrid{padding-top:clamp(45px,7svh,100px);padding-bottom:clamp(45px,7svh,100px)}
+#how{margin-top:44px}
+#main:focus{outline:none}
+#features :is(button,input,a),.questions summary,#example button{scroll-margin-top:16px}
+.bar{height:clamp(64px,8.1svh,98px)}
+.hero{padding-top:clamp(14px,2.35svh,42px);padding-bottom:clamp(22px,3.8svh,50px)}
+.hero h1{font-size:clamp(3.52rem,min(7.3vw,8.4svh),7.55rem);line-height:.97}
+.hero p{font-size:clamp(1.02rem,min(1.34vw,2svh),1.28rem);margin-top:clamp(13px,1.85svh,27px);line-height:1.46;max-width:min(47vw,29.5em)}
+.actions{margin-top:clamp(15px,2.2svh,32px)}
+.actions .btn{min-height:clamp(45px,5.4svh,54px);padding-block:10px}
+@media(min-width:741px) and (max-height:740px){
+ .bar{height:62px}.hero{padding:11px 14px 17px}
+ .hero p{margin-top:12px;font-size:1rem}
+ .actions{margin-top:15px}
+ .actions .btn{min-height:43px}
+ #features{padding-top:8px}
+}
+@media(min-width:741px) and (max-aspect-ratio:11/10){
+ .hero{padding-bottom:6vw}
+ .hero p{max-width:48vw}
+}
+@media(max-width:740px){
+ :root{--reach:min(3.3vw,14px);--scene-height:min(49vw,225px)}
+ .bar{height:64px}
+ .hero{padding:clamp(9px,1.8svh,24px) 8px clamp(75px,21vw,121px)}
+ .hero h1{font-size:clamp(2.175rem,min(11.1vw,5.9svh),3.8rem);line-height:1.01}
+ .hero p{font-size:1rem;max-width:24em;margin-top:15px;line-height:1.4}
+ .actions{margin-top:17px}
+ .actions .btn{min-height:45px}
+ #features{padding-top:7px}
+ #nav{top:58px}
+ #how{margin-top:18px}
+}
+@media(max-width:740px) and (max-height:755px){
+ .bar{height:59px}.hero{padding-top:6px;padding-bottom:clamp(58px,16.5vw,95px)}
+ .hero p{font-size:.94rem;max-width:23em;margin-top:10px}
+ .actions{margin-top:13px}.actions .btn{min-height:43px}
+ :root{--scene-height:min(42vw,178px)}
+}
+@media(max-height:670px){
+ .hero p{display:none}
+ .hero h1{font-size:clamp(2rem,min(9.9vw,8svh),3.65rem)}
+ .hero .actions{margin-top:16px}
+ .hero .actions .btn{min-height:42px;padding-block:8px}
+}
+@media(max-height:560px){
+ :root{--scene-height:min(40vw,calc(var(--pin) + var(--reach)));--reach:8px}
+ .hero{padding:4px 8px 16px}
+ .hero h1{font-size:clamp(1.75rem,min(8.7vw,7.8svh),3.1rem);line-height:1}
+ .hero .actions{display:none}
+ .bar{height:55px}
+ .tools .btn{display:inline-flex;padding:8px 14px;min-height:36px;font-size:.84rem}
+ .wordmark{font-size:1.12rem}
+ #features{padding-top:11px}
+}
+@media(max-height:560px) and (min-width:620px){
+ .hero{padding:8px 8px 21px}
+ .hero h1 br{display:none}.hero h1 em{margin-inline-start:.23em}
+ .hero h1{font-size:min(4.18vw,9.5svh)}
+}
+@media(max-width:374px) and (max-height:560px){
+ .tools .btn{display:none}
+}
+@media(max-height:380px){
+ .bar{height:48px}
+ .hero{padding-top:6px;padding-bottom:16px}
+ .bar .btn{font-size:.81rem}
+ #nav.open{max-height:calc(100svh - 65px);overflow-y:auto}
+}
+
+/* The tabs and wedding details belong to the same sticky header as the introduction.
+   Both halves of the white surface use the same width, inset and sidebar size. */
+:root{
+ --page:min(76.5%,1080px);--rail:18.9%;--rim:8px;--gap:10px;--radius:19px;
+ --pad:clamp(21px,2.1vw,34px)
+}
+#features,#main{width:var(--page);margin-inline:auto}
+#features{padding-top:var(--gap)}
+.glass,#main{padding:var(--rim);background:rgba(255,255,255,.68)}
+.glass{padding-bottom:0;backdrop-filter:none;border-radius:calc(var(--radius) + var(--rim)) calc(var(--radius) + var(--rim)) 0 0;box-shadow:0 -4px 22px -11px #123b3128}
+.planner{
+ position:relative;display:block;min-height:0;overflow:visible;border-bottom:0;
+ border-radius:var(--radius) var(--radius) 0 0;box-shadow:none
+}
+.sidebar{
+ position:absolute;top:0;left:0;width:var(--rail);height:calc(100vh - var(--pin) - var(--gap) - var(--rim) - 1px);
+ height:calc(100dvh - var(--pin) - var(--gap) - var(--rim) - 1px);border-top-left-radius:var(--radius);
+ padding-top:clamp(16px,2.9vh,30px);padding-bottom:max(12px,env(safe-area-inset-bottom));z-index:1
+}
+.workspace,.sheet{margin-left:var(--rail);padding:0;min-width:0}
+#weddingHead{padding:clamp(14px,2.35svh,27px) var(--pad) clamp(13px,2.1svh,22px);margin:0;border-bottom:1px solid #e6ece7;position:relative}
+#weddingHead::after{content:"";position:absolute;top:100%;left:0;right:0;height:10px;pointer-events:none;background:linear-gradient(#173f3410,transparent);opacity:0}
+html[data-past] #weddingHead::after{opacity:1}
+#main{padding:0 calc(var(--rim) + 1px);box-shadow:0 24px 50px -22px #123b3125,0 7px 24px #223f3110}
+#main::before{content:"";position:absolute;inset:0 var(--rim);border-inline:1px solid #173e331a;pointer-events:none;z-index:-1}
+.sheet{background:#fff;overflow:clip}
+.planView{
+ display:flex;flex-direction:column;padding:clamp(15px,2.4svh,24px) var(--pad) 20px;
+ min-height:calc(100svh - var(--top,0px))
+}
+#contents{min-height:0;flex:1}
+#contents :is(input,button),.caption button,.questions summary,#example button{scroll-margin-block:12px}
+#caption{padding-top:17px;margin-top:18px;border-top:1px solid #e8ede8;font-size:.85rem;line-height:1.45;flex-wrap:wrap}
+#switcher:focus{outline:none}
+#switcher .side:focus-visible{outline-offset:-3px}
+#contents .cap:first-child{margin-top:0}
+#contents .task span{min-width:0}
+#contents .row:last-child{padding-bottom:8px}
+/* Keep the supporting sections accessible below each planner view. */
+#how,#faq,footer{box-shadow:none;clip-path:none}
+.sheet .area,.sheet .closing{width:100%;max-width:none;padding-inline:var(--pad)}
+.sheet #how,.sheet #faq,.sheet .exampleGrid,.sheet .closing{padding-block:clamp(30px,5svh,60px);margin:0}
+.sheet h2{font-size:clamp(2rem,3vw,2.9rem)}
+.sheet .steps{gap:4%;margin-top:34px}
+.sheet .steps h3{font-size:1.48rem}
+.sheet .steps p,.sheet .explain,.questions p{font-size:.95rem;line-height:1.58}
+.sheet .exampleGrid,.sheet #faq{column-gap:5%}
+.sheet .replyCard{padding:20px}
+.sheet .replyCard .notice{flex-wrap:wrap}
+.sheet .replyCard .notice .leftover{flex-wrap:wrap}
+.sheet .questions summary{font-size:1rem;padding-block:16px}
+.sheet .closing{border-top:1px solid #e1e6de}
+.sheet footer.area{padding-block:20px;flex-wrap:wrap;gap:14px;font-size:.84rem;border-top:1px solid var(--line)}
+.sheet footer .wordmark{font-size:1.1rem}
+@media(max-width:1190px){:root{--page:84%}}
+@media(max-width:1060px){:root{--rail:155px;--pad:20px}}
+@media(max-width:1010px){:root{--page:90%}}
+@media(min-width:876px) and (max-height:790px){
+ .sidebar{padding-block:14px}
+ .demoLabel{margin-bottom:11px}
+ #switcher{gap:4px}
+ .side{min-height:41px;padding-block:8px}
+}
+@media(min-width:876px) and (max-height:736px){
+ .sidebar{padding-block:10px}
+ #switcher{gap:2px}
+ .side{min-height:38px;padding-block:7px}
+ .demoLabel{margin-bottom:7px}
+ #change{min-height:32px}
+}
+@media(min-width:876px) and (max-height:630px){
+ .sidebar{padding-top:12px}
+ .demoLabel{display:none}
+}
+@media(max-width:875px),(max-height:405px){
+ :root{--rail:0px}
+ .sidebar{position:static;width:100%;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:0 13px;border-right:0;border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
+ .demoLabel{display:none}
+ #switcher{display:flex;gap:2px}
+ .side{min-height:45px;padding:10px 9px;border-radius:0;font-size:.88rem}
+ .side[aria-pressed=true]{background:transparent;box-shadow:inset 0 -2px var(--green)}
+ #change{margin:0 0 0 auto;font-size:.85rem;gap:6px}
+ #change svg{width:15px}
+ #weddingHead{padding-block:13px}
+}
+@media(max-width:1080px){
+ .sheet #faq,.sheet .exampleGrid,.sheet .steps{grid-template-columns:1fr;row-gap:20px}
+ .sheet .steps{max-width:570px}
+ .sheet .steps article{padding-left:56px}
+ .sheet .steps [data-icon]{position:absolute;top:0;left:0;width:40px;height:40px}
+ .sheet .steps article::after{display:none}
+ .sheet .steps h3{margin:0 0 6px}
+ .sheet #faq h2 br,.sheet .exampleGrid h2 br{display:none}
+ .sheet #faq h2 em:before,.sheet .exampleGrid h2 em:before{content:' '}
+ .sheet .explain{margin-top:12px;max-width:none}
+ .sheet .kicker{margin-bottom:12px}
+}
+@media(max-height:740px){:root{--gap:8px}}
+@media(max-width:740px){
+ :root{--page:94%;--rim:5px;--gap:7px;--pad:18px;--radius:16px}
+ #switcher{gap:0}
+ .sidebar{padding-inline:9px}
+ .side{min-height:44px;padding:11px 5px;font-size:.875rem}
+ .meta{margin-top:4px}
+ #weddingHead{padding-block:12px}
+ .sheet .replyCard{padding:16px}
+ .planView{padding-block:14px}
+ #caption{margin-inline:0;max-width:100%}
+}
+@media(max-width:540px){
+ :root{--pad:14px}
+ .side{padding-inline:4px}
+ .sheet .steps{margin-top:26px}
+ .sheet .steps article{padding-left:48px}
+ .sheet .steps [data-icon]{width:35px;height:35px}
+ .sheet .steps [data-icon] svg{width:19px;height:19px}
+ .sheet .steps h3{font-size:1.39rem}
+ .sheet .replyCard .cap h4{font-size:1.3rem}
+ .sheet .replyCard .cap{gap:6px;flex-wrap:wrap}
+ .sheet footer .wordmark img{width:26px}
+ .sheet footer .wordmark{font-size:1rem}
+ .sheet footer.area{gap:8px}
+ .sheet .replyCard .row{font-size:.92rem}
+}
+@media(max-width:370px){
+ :root{--pad:11px}
+ .sidebar{padding-inline:5px}
+ .side{font-size:.79rem;padding:10px 3px}
+ #weddingHead h2{font-size:1.32rem}
+ #weddingHead .meta{gap:3px 7px;max-width:none}
+ #weddingHead .meta span{font-size:.74rem;gap:3px}
+ .people .av:not(.plus){display:none}
+ .sheet .replyCard{padding:13px}
+ .sheet h2{font-size:1.8rem}
+ .sheet footer.area{font-size:.8rem}
+}
+@media(max-height:560px){
+ :root{--gap:5px;--rim:4px;--radius:13px}
+ #weddingHead{padding-block:8px}
+ #weddingHead h2{font-size:1.4rem}
+ #weddingHead .meta{margin-top:3px}
+ .planView{padding-block:10px}
+ .sidebar{padding-block:0}
+ .side{min-height:38px;padding-block:7px}
+}
+@media(max-height:500px) and (min-width:620px){
+ #weddingHead>div:first-child{display:flex;align-items:center;gap:20px}
+ #weddingHead{padding-block:4px}
+ #weddingHead .meta{margin:0;font-size:.79rem}
+ #weddingHead h2{font-size:1.32rem}
+ .people .av{width:29px;height:29px}
+}
+@media print{
+ .mast{position:relative}
+ html{scroll-padding-top:0}
+ .sidebar{position:static;height:auto;flex-direction:row}
+ #switcher{display:flex}
+ .sheet,.workspace{margin:0}
+}
+
+.sheet #how,.sheet #faq{padding-inline:var(--pad)}
+.sheet #faq h2,.sheet .exampleGrid h2{font-size:clamp(2rem,3vw,2.9rem)}
+@media(max-height:560px) and (min-width:620px){
+ .hero h1{position:relative;isolation:isolate}
+ .hero h1::before{content:"";position:absolute;inset:-24% 11%;z-index:-1;background:radial-gradient(ellipse at center,#faf9f3 22%,#faf9f3cf 51%,transparent 75%);filter:blur(3px)}
+}
+@media(max-width:370px){
+ .sheet #faq h2,.sheet .exampleGrid h2{font-size:1.8rem}
+}
+
+
+
+.account-link{font-size:.96rem;font-weight:600;color:var(--green);padding:8px 4px}
+.account-link:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.bar .tools [data-start]{display:none}.account-link{font-size:.89rem}}
+.hero h1,#weddingHead h2,.sheet h2,.sheet h3{font-family:"Baskerville Old Face",Baskerville,"Palatino Linotype",Georgia,serif;letter-spacing:-.038em}
+.hero h1 em,.sheet em{font-family:Georgia,"Palatino Linotype",serif;font-size:.91em;letter-spacing:-.052em}
+body{font-family:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+@media(min-width:741px) and (max-width:930px){.tools [data-start]{display:none}.bar{grid-template-columns:auto 1fr auto}}
+@media(max-width:360px){.account-link{font-size:.8rem}.bar .wordmark{font-size:1rem}}
+@media(max-height:560px) and (max-width:600px){.bar .tools [data-start]{display:none}}
+</style>
+</head>
+<body id="home">
+<a class="skip" href="#switcher">Skip to planner</a>
+<div class="mast"><div class="intro"><div class="scenery" aria-hidden="true"><div class="art"></div></div>
+<header>
+ <div class="bar">
+  <a href="#home" class="wordmark"><img src="assets/mark.svg" width="46" height="40" alt="">Make My Marriage</a>
+  <nav id="nav" aria-label="Main navigation">
+   <a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQs</a>
+  </nav>
+  <div class="tools"><button class="account-link" type="button">Sign in</button>
+    <button type="button" class="btn dark small" data-act="start" data-start>Start planning</button>
+    <button type="button" data-act="menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span data-icon="menu"></span></button>
+  </div>
+ </div>
+</header>
+
+ <section class="hero" aria-labelledby="heroTitle">
+  
+  <div class="heroCopy">
+   <h1 id="heroTitle">Many celebrations.<br><em>One shared plan.</em></h1>
+   <p>Plan every ceremony, share tasks with family, and keep track of guests and expenses in one place.</p>
+   <div class="actions">
+    <button type="button" class="btn dark" data-act="start" data-start>Start planning</button>
+    <a href="#features" class="btn ghost" data-act="demo"><span data-icon="play"></span>Explore demo</a>
+   </div>
+  </div>
+ </section>
+ </div>
+ <div id="features">
+  <div class="glass">
+   <div class="planner">
+    <aside class="sidebar">
+     <div class="demoLabel" id="mode">Demo wedding</div>
+     <nav id="switcher" tabindex="-1" aria-label="Planner sections"></nav>
+     <button id="change" class="quiet" data-act="change"></button>
+    </aside>
+    <div class="workspace">
+     <div id="weddingHead"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<main id="main" tabindex="-1" aria-label="Wedding planner">
+ <div class="sheet">
+ <section class="planView" aria-label="Wedding details">
+  <div id="contents" role="region" aria-label="Planner overview"></div>
+  <p class="caption" id="caption"><span data-icon="touch"></span>Try the guest list, check off a task or explore the sample budget.</p>
+ </section>
+ <section id="how" class="area">
+  <div class="flowHead">
+    <p class="kicker">How it works</p>
+    <h2>From the first list to <em>the last dance.</em></h2>
+  </div>
+  <div class="steps">
+   <article><span data-icon="calendar"></span><h3>Map out the events</h3><p>Choose the ceremonies that fit your wedding. Give each one its own time, venue and guest list.</p></article>
+   <article><span data-icon="people"></span><h3>Share the work</h3><p>Give each task one owner. Your cousin can handle the music while your sister coordinates the flowers.</p></article>
+   <article><span data-icon="check"></span><h3>Keep up with changes</h3><p>Two guests become three for Haldi. See the new headcount, update the caterer and keep the wedding dinner unchanged.</p></article>
+  </div>
+ </section>
+ <section id="example"><div class="exampleGrid area">
+  <div><p class="kicker">Event-by-event RSVPs</p><h2>One family.<br><em>Different headcounts.</em></h2>
+  <p class="explain">The Sharmas can bring three people to Haldi and four to the wedding. Try changing their Haldi reply and see what the caterer needs to know.</p></div>
+  <div class="replyCard" id="exampleReply"></div>
+ </div></section>
+ <section id="faq" class="area">
+  <div><p class="kicker">FAQs</p><h2>A few things<br><em>you might ask.</em></h2></div>
+  <div class="questions">
+   <details><summary>Can we plan more than one ceremony?</summary><p>Yes. Start with Haldi, Mehndi, Sangeet, Wedding or Reception. Add a custom event for anything else, from a welcome dinner to a family brunch.</p></details>
+   <details><summary>How does the family help?</summary><p>The couple chooses who helps and assigns an owner to each task. In the full product, organizers will see their assigned work and the couple will keep control of the budget. This preview lets you try those assignments with sample names.</p></details>
+   <details><summary>Will guests need an account?</summary><p>No. The planned guest experience uses a personal link for one household. It shows only their invited events, each with its own limit. This demo simulates a reply without sending invitations.</p></details>
+   <details><summary>How do deposits count toward the budget?</summary><p>A ₹10,000 deposit on a ₹40,000 booking leaves ₹30,000 due. The booking counts once. A meal estimate remains separate until you record a confirmed bill.</p></details>
+   <details><summary>Who can open my wedding?</summary><p>Sign in with email or Google. You can create a plan or accept an invitation addressed to you. Wedding guests use their personal RSVP link.</p></details>
+  </div>
+ </section>
+ <section class="closing">
+   <h2>Plan the wedding <em>together.</em></h2>
+   <button type="button" class="btn dark" data-act="start" data-start>Start planning</button>
+ </section>
+<footer class="area"><a href="#home" class="wordmark"><img src="assets/mark.svg" width="38" height="34" alt="">Make My Marriage</a><span>Interactive preview · Sample data</span><a href="#home">Back to top</a></footer>
+ </div>
+</main>
+<dialog aria-labelledby="dlgtitle" id="dlg"></dialog>
+<div role="status" aria-live="polite" id="toast"></div>
+<script>'use strict'
+const $=q=>document.querySelector(q)
+const symbols={
+ play:'<circle cx="12" cy="12" r="9.5"/><path d="M10 8.6l5 3.4-5 3.4z" fill="currentColor" stroke-width="1.3"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',x:'<path d="M6 6l12 12M6 18L18 6"/>',
+ plus:'<path d="M4.5 12h15M12 4.5v15"/>',minus:'<path d="M4.5 12h15"/>',
+ calendar:'<rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M7.4 3v4M16.6 3v4M3.5 10h17M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1"/>',
+ people:'<circle cx="9" cy="7.5" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4.6a3.3 3.3 0 0 1 0 6.1M18 14.4q4 1.1 4 5.6"/>',
+ check:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m7.6 12.5 3 3 6-7"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
+ wallet:'<path d="M21 11V9a2 2 0 0 0-2-2H5a2 2 0 0 1-.4-4L17 2v5M3 5v13a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2v-3"/><path d="M22 11h-4a2.5 2.5 0 0 0 0 5h4z"/>',
+ pin:'<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+ reset:'<path d="M3 5v5h5M3.5 10a8.5 8.5 0 1 1 .6 6"/>',
+ touch:'<path d="m7 11V6a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v3-2a1.5 1.5 0 0 1 3 0v3-1.5a1.5 1.5 0 0 1 3 0V16c0 4-2 6-6 6-3 0-4.5-1-6-3l-4-5c-1-2 1-3 3-1l1 1v-3ZM3 7a5.5 5.5 0 0 1 11-2"/>'
+}
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">${symbols[k]}</svg>`
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const rupees=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})
+const dt=s=>new Date(s+'T12:00:00')
+const dateStr=s=>dt(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+const eventNames=['Haldi','Mehndi','Sangeet','Wedding','Reception']
+const tabs=['Overview','Events','Guests','Tasks','Budget'],keys=['grid','calendar','people','check','wallet']
+const sample=()=>({
+ couple:'Gati and Ranjana',day:'2027-02-19',city:'Udaipur',people:['Gati','Ranjana','Vikram','Neha'],
+ events:eventNames.map((name,i)=>({name,date:'2027-02-'+[17,17,18,19,20][i],place:['Courtyard','Garden terrace','Jasmine Hall','Lakeside lawn','Lotus Hall'][i],time:['10:00','16:00','18:30','19:00','18:00'][i]})),
+ tasks:[['Confirm the Haldi menu',2],['Approve the flowers',3],['Book airport pickups',1],['Review the ceremony music',0],['Select the Sangeet venue',1,1],['Confirm the wedding date',0,1],['Choose a photographer',1,1],['Book the wedding venue',0,1],['Shortlist caterers',2,1],['Prepare guest list',3,1],['Check family travel dates',2,1],['Choose invitation design',0,1]].map(([name,who,done])=>({name,who,done:!!done})),
+ guests:[{name:'Sharma family',haldi:2,wedding:4,limit:3},...Array.from({length:22},(_,i)=>({name:['Rao','Mehta','Iyer','Khan','Patel','Joshi','Menon','Kapoor','Das','Verma','Nair','Jain','Chopra','Shah','Singh','Bose','Reddy','Gupta','Roy','Sinha','Naidu','Kulkarni'][i]+' family',wedding:4,haldi:i<10?4:0,limit:i<10?4:0}))],
+ shared:42,bills:[{name:'Photography',amount:40000,paid:10000}],budget:500000
+})
+const storageKey='mmm-public-sample-only'
+let demo=sample(), mine=null, own=false, tab=0, timer,guestPage=0,storage=true
+const current=()=>own?mine:demo
+const dlg=$('#dlg')
+const notice=t=>{const el=$('#toast');el.textContent=t;el.className='on';clearTimeout(timer);timer=setTimeout(()=>el.className='',2800)}
+function persist(){
+ if(own){try{localStorage.setItem(storageKey,JSON.stringify(mine))}catch{storage=false;notice('Browser storage unavailable. Changes last until you close this page.')}}
+}
+const sum=(arr,k)=>arr.reduce((a,b)=>a+b[k],0)
+const action=(key,t,css='quiet',extra='')=>`<button type="button" class="${css}" data-act="${key}" ${extra}>${t}</button>`
+const cap=(t,a='')=>`<div class="cap"><h4>${t}</h4>${a}</div>`
+const go=(i,t)=>action('tab',t,'quiet',`data-index="${i}"`)
+const av=(i,w,extra='')=>`<span class="av v${i%4} ${extra}" title="${esc(w.people[i])}">${esc(w.people[i].trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())}</span>`
+function eventRows(w,all=false){
+ return w.events.slice(0,all?w.events.length:3).map((e,i)=>`<div class="row"><div class="left"><div class="when h${i%4}"><b>${dt(e.date).getDate()}</b><span>${dt(e.date).toLocaleString('en-US',{month:'short'})}</span></div><div><b>${esc(e.name)}</b><small>${esc(e.place)}</small></div></div><span class="minilabel">${e.time?dt(e.date).toLocaleDateString('en-GB',{weekday:'short'})+' · '+fmtTime(e.time):'Time open'}</span></div>`).join('')
+}
+function fmtTime(t){const [h,m]=t.split(':');return (Number(h)%12||12)+':'+m+' '+(h>=12?'PM':'AM')}
+function tasks(w,all=false){
+ if(!w.tasks.length)return `<div class="empty">Give someone their first task.${action('task','Add a task','btn mini ghost')}</div>`
+ return w.tasks.slice(0,all?w.tasks.length:3).map((t,i)=>`<div class="row"><label class="task"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${esc(t.name)}${all?'<small>'+esc(w.people[t.who])+(t.due?' · '+dateStr(t.due):'')+'</small>':''}</span></label>${av(t.who,w)}</div>`).join('')
+}
+function stats(w){
+ const values=[w.events.length,sum(w.guests,'wedding'),w.tasks.filter(t=>t.done).length+'<small> / '+w.tasks.length+'</small>',rupees(sum(w.bills,'amount'))]
+ return '<div class="metrics">'+['Events',own?'Guests':'Wedding guests','Tasks done','Committed'].map((name,i)=>action('tab',`<span>${icon(keys[i+1])}${name}</span><b class="${i===3&&values[i].length>8?'long':''}">${values[i]}</b>`,'metric',`data-index="${i+1}"`)).join('')+'</div>'
+}
+function overview(w){
+ return stats(w)+(!own&&demo.shared!==sum(demo.guests,'haldi')?alertRow():'')+`<div class="duo"><div>${cap('Upcoming events',go(1,'View all'))}${eventRows(w)}</div><div>${cap('Family tasks',go(3,'View all'))}${tasks(w)}</div></div>`
+}
+const controls=()=>`<div class="controls">${action('less',icon('minus'),'stepbtn','aria-label="Remove one Haldi guest" '+(demo.guests[0].haldi===0?'disabled':''))}<strong>${demo.guests[0].haldi}</strong>${action('more',icon('plus'),'stepbtn','aria-label="Add one Haldi guest" '+(demo.guests[0].haldi>=3?'disabled':''))}</div>`
+function alertRow(){
+ const people=sum(demo.guests,'haldi')
+ return `<div class="row notice"><div><b>Haldi · ${people} people</b><small>${people!==demo.shared?'Vikram last shared '+demo.shared+'. Update the caterer.':'Vikram shared '+demo.shared+' with the caterer.'}</small></div>${'<div class="leftover"><span class="amt">'+rupees(people*600)+' estimate</span>'+(people!==demo.shared?action('share','Mark as shared','btn dark mini'):'')+'</div>'}</div>`
+}
+function reply(){
+ return cap('Sharma family','<span class="tag">Demo reply</span>')+`<div class="row"><div><b>Haldi</b><small>Up to 3 people</small></div>${controls()}</div><div class="row"><div><b>Wedding</b><small>Up to 4 people</small></div><span>4 attending</span></div>${alertRow()}`
+}
+function guests(w){
+ let start=guestPage*5, max=Math.max(1,Math.ceil(w.guests.length/5))
+ return cap(own?'Households':'Guests · '+sum(w.guests,'wedding')+' for Wedding',own?action('guest','Add family','btn mini dark'):'<span class="minilabel">23 families</span>')+
+ (own?'':alertRow())+w.guests.slice(start,start+5).map((g,i)=>`<div class="row"><div class="left"><div><b>${esc(g.name)}</b><small>${own?g.wedding+' people':(g.limit?'Haldi '+g.haldi+' of '+g.limit+' · ':'')+'Wedding '+g.wedding+' of 4'}</small></div></div>${!own&&start+i===0?controls():''}</div>`).join('')+
+ (w.guests.length===0?'<p class="note">Add a household to start your guest list.</p>':'')+(max>1?cap(`<span class="minilabel">Page ${guestPage+1} of ${max}</span>`,`<div class="inline">${action('prev','Previous','quiet',guestPage===0?'disabled':'')} &nbsp; ${action('next','Next','quiet',guestPage===max-1?'disabled':'')}</div>`):'')
+}
+function budget(w){
+ const committed=sum(w.bills,'amount'),paid=sum(w.bills,'paid')
+ return cap(w.budget?'Budget · '+rupees(w.budget):'Expenses',action('bill','Add expense','btn mini dark'))+
+ `<div class="balance">${[['Committed',committed],['Paid',paid],['Still due',committed-paid]].map(([n,x])=>`<div><span class="minilabel">${n}</span><strong>${rupees(x)}</strong></div>`).join('')}</div>`+
+ w.bills.map((b,i)=>`<div class="row"><div class="left"><div><b>${esc(b.name)}</b><small>${rupees(b.paid)} paid of ${rupees(b.amount)}</small></div></div>${b.amount>b.paid?action('pay','Add payment','quiet',`data-index="${i}"`):'<span class="tag">Paid</span>'}</div>`).join('')+
+ (!own?`<div class="row notice"><div><b>Haldi meal forecast</b><small>${sum(w.guests,'haldi')} people × ₹600 · Outside commitments</small></div><b>${rupees(sum(w.guests,'haldi')*600)}</b></div>`:'')+
+ `<p class="note">${w.budget?rupees(w.budget-committed)+' uncommitted. ':''}This preview records amounts only. No money is transferred.</p>`
+}
+function render(){
+ const w=current()
+ const f=document.activeElement,selector=f?.dataset.task!==undefined?'[data-task="'+f.dataset.task+'"]':f?.dataset.act?'[data-act="'+f.dataset.act+'"]'+(f.dataset.index!==undefined?'[data-index="'+f.dataset.index+'"]':''):null
+ const region=f?.closest('#switcher,#contents,#exampleReply,#weddingHead')
+ $('#mode').textContent=own?'My plan':'Demo wedding'
+ $('#switcher').innerHTML=tabs.map((label,i)=>action('tab',icon(keys[i])+label,'side',`data-index="${i}" aria-controls="contents" aria-pressed="${tab===i}"`)).join('')
+ $('#change').innerHTML=own?icon('grid')+'View demo':icon('reset')+'Reset demo'
+ $('#weddingHead').innerHTML=`<div><h2>${esc(w.couple)}</h2><div class="meta"><span>${icon('calendar')} ${dateStr(w.day)}</span>${w.city?'<i></i><span>'+icon('pin')+' '+esc(w.city)+'</span>':''}</div></div>`+action('people',w.people.slice(0,4).map((_,i)=>av(i,w)).join('')+'<span class="av plus">'+icon('plus')+'</span>','people','aria-label="View family team and add a helper"')
+ $('#contents').setAttribute('aria-label','Planner '+tabs[tab])
+ $('#contents').innerHTML=[()=>overview(w),()=>cap('Events',action('event','Add event','btn mini dark'))+eventRows(w,true),()=>guests(w),()=>cap('Family tasks',action('task','Add task','btn mini dark'))+tasks(w,true),()=>budget(w)][tab]()
+ $('#exampleReply').innerHTML=reply()
+ $('#caption').innerHTML=own?`${storage?'Practice plan saved in this browser.':'Temporary practice plan.'} ${action('demo','Open demo','quiet')} ${action('remove','Delete practice plan','quiet')}`:`${icon('touch')} <span>Sample wedding · Try a tab or check off a family task.</span> ${action('change','Reset demo','quiet')}`
+ document.querySelectorAll('[data-start]').forEach(e=>e.textContent='Start planning')
+ if(selector&&region){let btn=region.querySelector(selector);if(btn?.disabled)btn=btn.parentNode.querySelector('button:not(:disabled)');btn?.focus({preventScroll:true})}
+}
+
+function modal(title,body,cta,save){
+ dlg.innerHTML=`<div class="cap"><h2 id="dlgtitle">${title}</h2>${action('close',icon('x'),'icon-btn','aria-label="Close"')}</div><form>${body}<button type="submit" class="btn dark">${cta}</button></form>`
+ const form=dlg.querySelector('form')
+ form.oninput=()=>{for(const input of form.querySelectorAll('input'))input.setCustomValidity('')}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const values=new FormData(form)
+  for(const el of form.querySelectorAll('input[type=text]'))if(el.required&&!el.value.trim()){el.setCustomValidity('Enter a name');el.reportValidity();return}
+  const data=Object.fromEntries([...values].map(([k,v])=>[k,v.trim()]))
+  const err=save(data,values.getAll('events'))
+  if(err){const [k,msg]=err;form.elements.namedItem(k).setCustomValidity(msg);form.reportValidity();return}
+  dlg.close();persist();render()
+ }
+ dlg.showModal()
+}
+const field=(key,label,type='text',extra='required maxlength="42"')=>`<label>${label}<input type="${type}" name="${key}" ${extra}></label>`
+const when=(key,label,initial)=>field(key,label,'date',`min="2000-01-01" max="2100-12-31" required ${initial?'value="'+initial+'"':''}`)
+const amount=(key,label,limit=99999999)=>field(key,label,'number',`min="1" max="${limit}" required step="1"`)
+const openPlanner=isOwn=>{own=isOwn;tab=0;guestPage=0;render();firstRow()}
+const offsetDate=(s,days)=>{let d=dt(s);d.setDate(d.getDate()+days);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function start(){location.assign('Login.html')}
+function menu(open){
+ $('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open));$('#menu').innerHTML=icon(open?'x':'menu')
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}})
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]'),act=el?.dataset.act,i=Number(el?.dataset.index),w=current()
+ if(act!=='menu'&&$('#nav').classList.contains('open'))menu(false)
+ if(!el)return
+ e.preventDefault()
+ switch(act){
+ case 'start':start();return
+ case 'demo':openPlanner(false);return
+ case 'close':dlg.close();return
+ case 'menu':menu(!$('#nav').classList.contains('open'));return
+ case 'tab':tab=i;guestPage=0;break
+ case 'change':
+  if(own){openPlanner(false);return}
+  demo=sample();tab=guestPage=0;notice('Sample wedding reset');break
+ case 'remove':modal('Delete this plan?','<p>This removes the practice plan saved in this browser. The fictional demo will still be available.</p>','Delete practice plan',()=>{
+  try{localStorage.removeItem(storageKey)}catch{storage=false}
+  mine=null;own=false;tab=guestPage=0;firstRow()
+ });return
+ case 'more':case 'less':
+  demo.guests[0].haldi=Math.max(0,Math.min(3,demo.guests[0].haldi+(act==='more'?1:-1)))
+  notice('Haldi · '+sum(demo.guests,'haldi')+' guests. Wedding · 92 guests.');break
+ case 'share':demo.shared=sum(demo.guests,'haldi');notice('Count recorded in the demo. No message sent.');break
+ case 'prev':case 'next':guestPage+=act==='prev'?-1:1;break
+ case 'people':modal('Family team',`<div>${w.people.map((name,j)=>`<div class="row"><div class="left">${av(j,w)}${esc(name)}</div><span class="minilabel">${j<2?'Partner':'Organizer'}</span></div>`).join('')}</div><p>No invitation is sent. Add a fictional name to assign a task.</p>${field('person','Helper’s name','text','required maxlength="24"')}`,'Add helper',v=>{
+  if(w.people.some(p=>p.toLowerCase()===v.person.toLowerCase()))return ['person','That name is already in your team.']
+  w.people.push(v.person);notice('Helper added to the task list')
+ });return
+ case 'task':modal('Add a task',field('name','Task')+`<label>Responsible person<select name="person">${w.people.map((p,j)=>`<option value="${j}">${esc(p)}</option>`).join('')}</select></label>`+when('due','Due date',w.day),'Add task',v=>{w.tasks.unshift({name:v.name,who:Number(v.person),due:v.due,done:false});tab=3});return
+ case 'event':modal('Add an event',field('name','Event name')+when('date','Date',w.day)+field('time','Time','time','required')+field('place','Venue'),'Add event',v=>{w.events.push(v);w.events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))});return
+ case 'guest':modal('Add a family',field('name','Household name')+amount('count','People attending',100),'Add family',v=>{w.guests.unshift({name:v.name,wedding:Number(v.count)});guestPage=0});return
+ case 'bill':modal('Record an expense',field('name','Expense name')+amount('cost','Agreed cost (₹)')+field('paid','Paid so far (₹)','number','min="0" step="1" required value="0"'),'Save expense',v=>{
+  if(Number(v.paid)>Number(v.cost))return ['paid','Payment exceeds the agreed cost.']
+  w.bills.push({name:v.name,amount:Number(v.cost),paid:Number(v.paid)})
+ });return
+ case 'pay':{
+  let b=w.bills[i];modal('Record a payment',`<p>${esc(b.name)} · ${rupees(b.amount-b.paid)} due. No funds are transferred.</p>`+amount('payment','Amount paid (₹)',b.amount-b.paid),'Record payment',v=>{b.paid+=Number(v.payment)});return
+ }
+ }
+ render()
+ if(['tab','change','prev','next'].includes(act)){
+   firstRow()
+   if(act==='tab' || act==='change') $('#switcher [aria-pressed=true]').focus({preventScroll:true})
+ }
+})
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-task]')){
+  current().tasks[Number(e.target.dataset.task)].done=e.target.checked
+  persist();render()
+ }
+})
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})
+render()
+
+;
+// Keep a single scroll surface. The sticky stack sets the offset for anchors and keyboard focus.
+const mast=document.querySelector('.mast'),intro=mast.querySelector('.intro'),docRoot=document.documentElement
+function measurePlanner(){
+  const set=(name,h)=>{
+    if(docRoot.style.getPropertyValue(name)!==h+'px') docRoot.style.setProperty(name,h+'px')
+  }
+  set('--pin',intro.getBoundingClientRect().height)
+  set('--top',mast.getBoundingClientRect().height)
+}
+function firstRow(){
+  window.scrollTo({top:0,behavior:'instant'})
+}
+function showDivider(){docRoot.toggleAttribute('data-past',window.scrollY>2)}
+measurePlanner()
+if(typeof ResizeObserver!=='undefined'){
+  const sizing=new ResizeObserver(measurePlanner)
+  sizing.observe(intro)
+  sizing.observe(mast)
+}
+window.addEventListener('resize',measurePlanner,{passive:true})
+window.addEventListener('scroll',showDivider,{passive:true})
+document.querySelector('#nav a[href="#features"]').addEventListener('click',e=>{
+  e.preventDefault()
+  firstRow()
+  $('#switcher [aria-pressed=true]').focus({preventScroll:true})
+})
+showDivider()
+</script>
+<script>document.querySelector('.account-link').addEventListener('click',()=>{location.assign('Login.html')})</script></body>
+</html>

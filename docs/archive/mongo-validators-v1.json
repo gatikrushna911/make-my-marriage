@@ -1,0 +1,2099 @@
+{
+  "users": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "email",
+          "name",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "email": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "name": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "google_id": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "avatar_url": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "email": 1
+        },
+        "options": {
+          "name": "uq_email",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "google_id": 1
+        },
+        "options": {
+          "name": "uq_google_id",
+          "unique": true,
+          "partialFilterExpression": {
+            "google_id": {
+              "$exists": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "weddings": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "slug",
+          "couple",
+          "created_by",
+          "timezone",
+          "budget_paise",
+          "currency",
+          "status",
+          "settings",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "slug": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "couple": {
+            "bsonType": "object",
+            "required": [
+              "partner1_name",
+              "partner2_name"
+            ],
+            "properties": {
+              "partner1_name": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "partner2_name": {
+                "bsonType": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "created_by": {
+            "bsonType": "objectId"
+          },
+          "wedding_date": {
+            "bsonType": "date"
+          },
+          "timezone": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "budget_paise": {
+            "bsonType": "long",
+            "minimum": 0
+          },
+          "currency": {
+            "enum": [
+              "INR"
+            ]
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "theme": {
+            "bsonType": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "accent": {
+                "bsonType": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "settings": {
+            "bsonType": "object",
+            "required": [
+              "site_public"
+            ],
+            "properties": {
+              "site_public": {
+                "bsonType": "bool"
+              }
+            },
+            "additionalProperties": false
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "slug": 1
+        },
+        "options": {
+          "name": "uq_slug",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "created_by": 1
+        },
+        "options": {
+          "name": "ix_created_by"
+        }
+      }
+    ]
+  },
+  "wedding_members": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "user_id",
+          "role",
+          "status",
+          "joined_at",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "user_id": {
+            "bsonType": "objectId"
+          },
+          "role": {
+            "bsonType": "string",
+            "enum": [
+              "admin",
+              "manager",
+              "member"
+            ]
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "active",
+              "removed"
+            ]
+          },
+          "joined_at": {
+            "bsonType": "date"
+          },
+          "removed_at": {
+            "bsonType": "date"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "user_id": 1
+        },
+        "options": {
+          "name": "uq_wedding_id_user_id",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "user_id": 1
+        },
+        "options": {
+          "name": "uq_user_id",
+          "unique": true,
+          "partialFilterExpression": {
+            "status": "active"
+          }
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1,
+          "role": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status_role"
+        }
+      }
+    ]
+  },
+  "member_invitations": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "email",
+          "role",
+          "token_hash",
+          "invited_by",
+          "status",
+          "expires_at",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "email": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "role": {
+            "bsonType": "string",
+            "enum": [
+              "admin",
+              "manager",
+              "member"
+            ]
+          },
+          "token_hash": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "invited_by": {
+            "bsonType": "objectId"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "expired",
+              "revoked"
+            ]
+          },
+          "expires_at": {
+            "bsonType": "date"
+          },
+          "accepted_by": {
+            "bsonType": "objectId"
+          },
+          "accepted_at": {
+            "bsonType": "date"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "token_hash": 1
+        },
+        "options": {
+          "name": "uq_token_hash",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "email": 1
+        },
+        "options": {
+          "name": "uq_wedding_id_email",
+          "unique": true,
+          "partialFilterExpression": {
+            "status": "pending"
+          }
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1,
+          "expires_at": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status_expires_at"
+        }
+      }
+    ]
+  },
+  "events": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "name",
+          "event_type",
+          "date",
+          "venue",
+          "status",
+          "created_by",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "name": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "event_type": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "date": {
+            "bsonType": "date"
+          },
+          "end_date": {
+            "bsonType": "date"
+          },
+          "venue": {
+            "bsonType": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "address": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "lat": {
+                "bsonType": [
+                  "int",
+                  "long",
+                  "double",
+                  "decimal"
+                ]
+              },
+              "lng": {
+                "bsonType": [
+                  "int",
+                  "long",
+                  "double",
+                  "decimal"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "dress_code": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "live_stream_url": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "stream_enabled": {
+            "bsonType": "bool"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "active",
+              "cancelled"
+            ]
+          },
+          "created_by": {
+            "bsonType": "objectId"
+          },
+          "meal_rate_paise": {
+            "bsonType": "long",
+            "minimum": 0
+          },
+          "last_shared_count": {
+            "bsonType": "int",
+            "minimum": 0
+          },
+          "catering_task_id": {
+            "bsonType": "objectId"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1,
+          "date": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status_date"
+        }
+      }
+    ]
+  },
+  "guests": {
+    "validator": {
+      "$and": [
+        {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "_id",
+              "wedding_id",
+              "name",
+              "side",
+              "adults",
+              "children",
+              "status",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "wedding_id": {
+                "bsonType": "objectId"
+              },
+              "name": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "phone": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "email": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "relationship": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "side": {
+                "bsonType": "string",
+                "enum": [
+                  "bride",
+                  "groom",
+                  "both",
+                  "other"
+                ]
+              },
+              "family_group": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "adults": {
+                "bsonType": "int",
+                "minimum": 0
+              },
+              "children": {
+                "bsonType": "int",
+                "minimum": 0
+              },
+              "notes": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "status": {
+                "bsonType": "string",
+                "enum": [
+                  "active",
+                  "archived"
+                ]
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "$expr": {
+            "$gt": [
+              {
+                "$add": [
+                  "$adults",
+                  "$children"
+                ]
+              },
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1,
+          "name": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status_name"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "phone": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_phone"
+        }
+      }
+    ]
+  },
+  "event_attendance": {
+    "validator": {
+      "$and": [
+        {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "_id",
+              "wedding_id",
+              "event_id",
+              "guest_id",
+              "invited_count",
+              "adults",
+              "children",
+              "rsvp_status",
+              "status",
+              "version",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "wedding_id": {
+                "bsonType": "objectId"
+              },
+              "event_id": {
+                "bsonType": "objectId"
+              },
+              "guest_id": {
+                "bsonType": "objectId"
+              },
+              "invited_count": {
+                "bsonType": "int",
+                "minimum": 1
+              },
+              "adults": {
+                "bsonType": "int",
+                "minimum": 0
+              },
+              "children": {
+                "bsonType": "int",
+                "minimum": 0
+              },
+              "rsvp_status": {
+                "bsonType": "string",
+                "enum": [
+                  "pending",
+                  "accepted",
+                  "declined"
+                ]
+              },
+              "status": {
+                "bsonType": "string",
+                "enum": [
+                  "active",
+                  "withdrawn"
+                ]
+              },
+              "message": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "responded_at": {
+                "bsonType": "date"
+              },
+              "version": {
+                "bsonType": "int",
+                "minimum": 0
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "$expr": {
+            "$and": [
+              {
+                "$lte": [
+                  {
+                    "$add": [
+                      "$adults",
+                      "$children"
+                    ]
+                  },
+                  "$invited_count"
+                ]
+              },
+              {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$rsvp_status",
+                      "accepted"
+                    ]
+                  },
+                  {
+                    "$gt": [
+                      {
+                        "$add": [
+                          "$adults",
+                          "$children"
+                        ]
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$add": [
+                          "$adults",
+                          "$children"
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$eq": [
+                      "$rsvp_status",
+                      "pending"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$type": "$responded_at"
+                      },
+                      "missing"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "guest_id": 1
+        },
+        "options": {
+          "name": "uq_wedding_id_event_id_guest_id",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "status": 1,
+          "rsvp_status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_status_rsvp_status"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "guest_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_guest_id_status"
+        }
+      }
+    ]
+  },
+  "tasks": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "title",
+          "due_date",
+          "priority",
+          "status",
+          "created_by",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "event_id": {
+            "bsonType": "objectId"
+          },
+          "title": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "description": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "assigned_to": {
+            "bsonType": "objectId"
+          },
+          "due_date": {
+            "bsonType": "date"
+          },
+          "priority": {
+            "bsonType": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "todo",
+              "in_progress",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "created_by": {
+            "bsonType": "objectId"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1,
+          "due_date": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status_due_date"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "assigned_to": 1,
+          "status": 1,
+          "due_date": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_assigned_to_status_due_date"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_status"
+        }
+      }
+    ]
+  },
+  "expenses": {
+    "validator": {
+      "$and": [
+        {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "_id",
+              "wedding_id",
+              "name",
+              "category",
+              "kind",
+              "amount_paise",
+              "currency",
+              "expense_date",
+              "status",
+              "payments",
+              "version",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "wedding_id": {
+                "bsonType": "objectId"
+              },
+              "event_id": {
+                "bsonType": "objectId"
+              },
+              "vendor_id": {
+                "bsonType": "objectId"
+              },
+              "shopping_item_id": {
+                "bsonType": "objectId"
+              },
+              "name": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "category": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "bsonType": "string",
+                "enum": [
+                  "standard",
+                  "meal_bill"
+                ]
+              },
+              "amount_paise": {
+                "bsonType": "long",
+                "minimum": 1
+              },
+              "currency": {
+                "enum": [
+                  "INR"
+                ]
+              },
+              "expense_date": {
+                "bsonType": "date"
+              },
+              "receipt_document_id": {
+                "bsonType": "objectId"
+              },
+              "status": {
+                "bsonType": "string",
+                "enum": [
+                  "active",
+                  "void"
+                ]
+              },
+              "payments": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "required": [
+                    "payment_id",
+                    "amount_paise",
+                    "paid_at",
+                    "paid_by"
+                  ],
+                  "properties": {
+                    "payment_id": {
+                      "bsonType": "string",
+                      "minLength": 1
+                    },
+                    "amount_paise": {
+                      "bsonType": "long",
+                      "minimum": 1
+                    },
+                    "paid_at": {
+                      "bsonType": "date"
+                    },
+                    "paid_by": {
+                      "bsonType": "objectId"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 20
+              },
+              "version": {
+                "bsonType": "int",
+                "minimum": 0
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "$expr": {
+            "$and": [
+              {
+                "$lte": [
+                  {
+                    "$sum": "$payments.amount_paise"
+                  },
+                  "$amount_paise"
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$size": "$payments"
+                  },
+                  {
+                    "$size": {
+                      "$setUnion": [
+                        "$payments.payment_id",
+                        []
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "$ne": [
+                      "$kind",
+                      "meal_bill"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$type": "$event_id"
+                      },
+                      "objectId"
+                    ]
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "$ne": [
+                      "$status",
+                      "void"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$size": "$payments"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1,
+          "expense_date": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status_expense_date"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_status"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "vendor_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_vendor_id_status"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1
+        },
+        "options": {
+          "name": "uq_wedding_id_event_id",
+          "unique": true,
+          "partialFilterExpression": {
+            "kind": "meal_bill",
+            "status": "active"
+          }
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "shopping_item_id": 1
+        },
+        "options": {
+          "name": "uq_wedding_id_shopping_item_id",
+          "unique": true,
+          "partialFilterExpression": {
+            "shopping_item_id": {
+              "$exists": true
+            },
+            "status": "active"
+          }
+        }
+      }
+    ]
+  },
+  "invitation_designs": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "theme_id",
+          "title",
+          "content",
+          "asset_keys",
+          "public_slug",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "theme_id": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "title": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "content": {
+            "bsonType": "object",
+            "required": [
+              "greeting"
+            ],
+            "properties": {
+              "greeting": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "note": {
+                "bsonType": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "asset_keys": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string",
+              "minLength": 1
+            },
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "public_slug": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "public_slug": 1
+        },
+        "options": {
+          "name": "uq_public_slug",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status"
+        }
+      }
+    ]
+  },
+  "public_links": {
+    "validator": {
+      "$and": [
+        {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "_id",
+              "wedding_id",
+              "type",
+              "token_hash",
+              "expires_at",
+              "status",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "wedding_id": {
+                "bsonType": "objectId"
+              },
+              "type": {
+                "bsonType": "string",
+                "enum": [
+                  "rsvp",
+                  "gallery",
+                  "photo_upload",
+                  "invitation"
+                ]
+              },
+              "token_hash": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "guest_id": {
+                "bsonType": "objectId"
+              },
+              "event_id": {
+                "bsonType": "objectId"
+              },
+              "design_id": {
+                "bsonType": "objectId"
+              },
+              "expires_at": {
+                "bsonType": "date"
+              },
+              "status": {
+                "bsonType": "string",
+                "enum": [
+                  "active",
+                  "revoked",
+                  "expired"
+                ]
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "$or": [
+            {
+              "type": "rsvp",
+              "guest_id": {
+                "$exists": true
+              }
+            },
+            {
+              "type": "invitation",
+              "guest_id": {
+                "$exists": true
+              },
+              "design_id": {
+                "$exists": true
+              }
+            },
+            {
+              "type": {
+                "$in": [
+                  "gallery",
+                  "photo_upload"
+                ]
+              },
+              "event_id": {
+                "$exists": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "indexes": [
+      {
+        "keys": {
+          "token_hash": 1
+        },
+        "options": {
+          "name": "uq_token_hash",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "guest_id": 1,
+          "type": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_guest_id_type_status"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "type": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_type_status"
+        }
+      }
+    ]
+  },
+  "notifications": {
+    "validator": {
+      "$and": [
+        {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "_id",
+              "wedding_id",
+              "kind",
+              "channel",
+              "state",
+              "dedupe_key",
+              "due_at",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "wedding_id": {
+                "bsonType": "objectId"
+              },
+              "event_id": {
+                "bsonType": "objectId"
+              },
+              "guest_id": {
+                "bsonType": "objectId"
+              },
+              "member_id": {
+                "bsonType": "objectId"
+              },
+              "task_id": {
+                "bsonType": "objectId"
+              },
+              "kind": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "channel": {
+                "bsonType": "string",
+                "enum": [
+                  "in_app",
+                  "email",
+                  "sms",
+                  "whatsapp"
+                ]
+              },
+              "state": {
+                "bsonType": "string",
+                "enum": [
+                  "preview",
+                  "visible",
+                  "queued",
+                  "submitted",
+                  "failed",
+                  "resolved"
+                ]
+              },
+              "dedupe_key": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "due_at": {
+                "bsonType": "date"
+              },
+              "provider_id": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "read_at": {
+                "bsonType": "date"
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "$and": [
+            {
+              "$or": [
+                {
+                  "guest_id": {
+                    "$exists": true
+                  },
+                  "member_id": {
+                    "$exists": false
+                  }
+                },
+                {
+                  "guest_id": {
+                    "$exists": false
+                  },
+                  "member_id": {
+                    "$exists": true
+                  }
+                }
+              ]
+            },
+            {
+              "$or": [
+                {
+                  "channel": "in_app",
+                  "member_id": {
+                    "$exists": true
+                  },
+                  "state": {
+                    "$in": [
+                      "visible",
+                      "resolved"
+                    ]
+                  }
+                },
+                {
+                  "channel": {
+                    "$in": [
+                      "sms",
+                      "whatsapp"
+                    ]
+                  },
+                  "state": "preview"
+                },
+                {
+                  "channel": "email",
+                  "state": {
+                    "$in": [
+                      "preview",
+                      "queued",
+                      "submitted",
+                      "failed"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "dedupe_key": 1
+        },
+        "options": {
+          "name": "uq_wedding_id_dedupe_key",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "member_id": 1,
+          "state": 1,
+          "due_at": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_member_id_state_due_at"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "state": 1,
+          "due_at": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_state_due_at"
+        }
+      }
+    ]
+  },
+  "shopping_items": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "name",
+          "category",
+          "quantity",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "event_id": {
+            "bsonType": "objectId"
+          },
+          "name": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "category": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "bsonType": "int",
+            "minimum": 1
+          },
+          "estimated_paise": {
+            "bsonType": "long",
+            "minimum": 0
+          },
+          "buyer_user_id": {
+            "bsonType": "objectId"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "to_buy",
+              "partially_purchased",
+              "purchased",
+              "cancelled"
+            ]
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_status"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "buyer_user_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_buyer_user_id_status"
+        }
+      }
+    ]
+  },
+  "vendors": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "name",
+          "category",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "name": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "category": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "phone": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "email": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "website": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "address": {
+            "bsonType": "object",
+            "required": [
+              "line",
+              "city"
+            ],
+            "properties": {
+              "line": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "city": {
+                "bsonType": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "place_id": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "rating": {
+            "bsonType": [
+              "int",
+              "long",
+              "double",
+              "decimal"
+            ]
+          },
+          "quote_paise": {
+            "bsonType": "long",
+            "minimum": 0
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "shortlisted",
+              "booked",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "category": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_category"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_status"
+        }
+      }
+    ]
+  },
+  "vendor_event_links": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "vendor_id",
+          "event_id",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "vendor_id": {
+            "bsonType": "objectId"
+          },
+          "event_id": {
+            "bsonType": "objectId"
+          },
+          "notes": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "active",
+              "removed"
+            ]
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "wedding_id": 1,
+          "vendor_id": 1,
+          "event_id": 1
+        },
+        "options": {
+          "name": "uq_wedding_id_vendor_id_event_id",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_status"
+        }
+      }
+    ]
+  },
+  "photos": {
+    "validator": {
+      "$and": [
+        {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "_id",
+              "wedding_id",
+              "s3_key",
+              "mime_type",
+              "size_bytes",
+              "status",
+              "visibility",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "wedding_id": {
+                "bsonType": "objectId"
+              },
+              "event_id": {
+                "bsonType": "objectId"
+              },
+              "s3_key": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "mime_type": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "size_bytes": {
+                "bsonType": "int",
+                "minimum": 1
+              },
+              "status": {
+                "bsonType": "string",
+                "enum": [
+                  "pending",
+                  "ready",
+                  "failed",
+                  "deleted"
+                ]
+              },
+              "uploaded_by_user_id": {
+                "bsonType": "objectId"
+              },
+              "upload_link_id": {
+                "bsonType": "objectId"
+              },
+              "visibility": {
+                "bsonType": "string",
+                "enum": [
+                  "private",
+                  "shared"
+                ]
+              },
+              "caption": {
+                "bsonType": "string",
+                "minLength": 1
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "$and": [
+            {
+              "size_bytes": {
+                "$lte": 5242880
+              }
+            },
+            {
+              "$or": [
+                {
+                  "uploaded_by_user_id": {
+                    "$exists": true
+                  },
+                  "upload_link_id": {
+                    "$exists": false
+                  }
+                },
+                {
+                  "uploaded_by_user_id": {
+                    "$exists": false
+                  },
+                  "upload_link_id": {
+                    "$exists": true
+                  },
+                  "event_id": {
+                    "$exists": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "indexes": [
+      {
+        "keys": {
+          "s3_key": 1
+        },
+        "options": {
+          "name": "uq_s3_key",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "status": 1,
+          "created_at": -1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_status_created_at"
+        }
+      }
+    ]
+  },
+  "documents": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "wedding_id",
+          "s3_key",
+          "mime_type",
+          "size_bytes",
+          "status",
+          "name",
+          "document_type",
+          "uploaded_by",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "wedding_id": {
+            "bsonType": "objectId"
+          },
+          "event_id": {
+            "bsonType": "objectId"
+          },
+          "s3_key": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "mime_type": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "size_bytes": {
+            "bsonType": "int",
+            "minimum": 1
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": [
+              "pending",
+              "ready",
+              "failed",
+              "deleted"
+            ]
+          },
+          "vendor_id": {
+            "bsonType": "objectId"
+          },
+          "name": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "document_type": {
+            "bsonType": "string",
+            "enum": [
+              "contract",
+              "bill",
+              "receipt",
+              "booking",
+              "other"
+            ]
+          },
+          "uploaded_by": {
+            "bsonType": "objectId"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "indexes": [
+      {
+        "keys": {
+          "s3_key": 1
+        },
+        "options": {
+          "name": "uq_s3_key",
+          "unique": true
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "vendor_id": 1,
+          "status": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_vendor_id_status"
+        }
+      },
+      {
+        "keys": {
+          "wedding_id": 1,
+          "event_id": 1,
+          "document_type": 1
+        },
+        "options": {
+          "name": "ix_wedding_id_event_id_document_type"
+        }
+      }
+    ]
+  }
+}
