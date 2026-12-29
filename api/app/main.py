@@ -7,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pymongo.errors import DuplicateKeyError
 
-from . import access, events, expenses, identity, notifications, planning
+from . import vendors, tasks, guests, access, events, expenses, identity, notifications, planning
 from .db import DEV, ORIGIN, atomic, initialize
 from .views import CountedEvent, Dashboard, Event, Invitation
 
@@ -21,6 +21,7 @@ async def lifespan(app):
 app = FastAPI(title="Make My Marriage", version="0.1.0", lifespan=lifespan)
 router = APIRouter(prefix="/api/v1")
 router.include_router(identity.router)
+router.include_router(guests.router)
 User = Annotated[dict, Depends(identity.current)]
 
 
@@ -103,7 +104,7 @@ def remove(user: User, key: str):
     return atomic(lambda: access.remove(user, key))
 
 
-def view(user):
+def view(user, acknowledge=None):
     member = access.membership(user)
     if not member:
         return {
@@ -124,11 +125,11 @@ def view(user):
         "city": wedding.get("city"),
         "events": ceremonies,
         "tasks": tasks,
-        "unread": notifications.unread(member),
     }
     if role == "admin":
         result.update(
             team=access.team(wedding, user),
+            vendors=vendors.listing(wid),
             households=list(households.values()),
             summary={
                 **expenses.summary(wedding, rates),
@@ -139,12 +140,46 @@ def view(user):
                 ),
             },
         )
+    reminders = notifications.feed(member, result, acknowledge)
+    for ceremony in ceremonies:
+        ceremony.pop("_pending_key", None)
+    result.update(reminders=reminders, unread=sum(not n["read"] for n in reminders))
     return result
+
+
+@router.get("/notifications")
+def reminders(user: User):
+    return dashboard(user).get("reminders", [])
+
+
+@router.post("/notifications/read")
+def acknowledge_reminders(user: User, data: notifications.Acknowledge):
+    return atomic(lambda: view(user, data.ids).get("reminders", []))
+
+
+@router.post("/campaigns/preview")
+def preview_reminders(user: User):
+    return atomic(lambda: notifications.preview(user))
 
 
 @router.get("/dashboard", response_model=Dashboard)
 def dashboard(user: User):
     return atomic(lambda: view(user))
+
+
+@router.get("/events", response_model=list[CountedEvent | Event])
+def ceremonies(user: User):
+    return dashboard(user).get("events", [])
+
+
+@router.post("/events", status_code=201)
+def add_event(user: User, data: events.Ceremony):
+    return atomic(lambda: events.write(access.admin(user), user, data))
+
+
+@router.patch("/events/{key}")
+def update_event(user: User, key: str, data: events.EditCeremony | events.Cancel):
+    return atomic(lambda: events.write(access.admin(user), user, data, key))
 
 
 @router.get("/events/{key}", response_model=CountedEvent | Event)
@@ -153,6 +188,79 @@ def event(user: User, key: str):
         if item["id"] == key:
             return item
     raise HTTPException(404, "Event unavailable.")
+
+
+@router.get("/tasks")
+def task_list(user: User):
+    return dashboard(user).get("tasks", [])
+
+
+@router.post("/tasks", status_code=201)
+def add_task(user: User, data: tasks.Assignment):
+    return atomic(lambda: tasks.create(user, data))
+
+
+@router.patch("/tasks/{key}")
+def update_task(user: User, key: str, data: tasks.Edit | tasks.Progress):
+    return atomic(lambda: tasks.update(user, key, data))
+
+
+@router.get("/expenses")
+def list_expenses(user: User):
+    result = dashboard(user)
+    if "summary" not in result:
+        raise HTTPException(403, "Partner access required.")
+    return result["summary"]
+
+
+@router.patch("/budget")
+def set_budget(user: User, data: expenses.Budget):
+    return atomic(lambda: expenses.set_budget(access.admin(user), data))
+
+
+@router.patch("/events/{key}/meal-rate")
+def set_rate(user: User, key: str, data: expenses.Rate):
+    return atomic(lambda: expenses.set_rate(access.admin(user), key, data))
+
+
+@router.post("/expenses", status_code=201)
+def add_expense(user: User, data: expenses.Expense):
+    return atomic(lambda: expenses.create(access.admin(user), data))
+
+
+@router.post("/expenses/{key}/payments")
+def add_payment(user: User, key: str, data: expenses.Payment):
+    return atomic(lambda: expenses.change(access.admin(user), user, key, data))
+
+
+@router.post("/expenses/{key}/void")
+def void_expense(user: User, key: str, data: expenses.Version):
+    return atomic(lambda: expenses.change(access.admin(user), user, key, data))
+
+
+@router.get("/vendors")
+def list_vendors(user: User):
+    def read():
+        member = access.membership(user)
+        if not member or member["role"] != "admin":
+            raise HTTPException(403, "Partner access required.")
+        return vendors.listing(access.plan(member["wedding_id"])["_id"])
+    return atomic(read)
+
+
+@router.post("/vendors", status_code=201)
+def add_vendor(user: User, data: vendors.Vendor):
+    return atomic(lambda: vendors.write(access.admin(user), data))
+
+
+@router.patch("/vendors/{key}")
+def edit_vendor(user: User, key: str, data: vendors.Vendor):
+    return atomic(lambda: vendors.write(access.admin(user), data, key))
+
+
+@router.patch("/expenses/{key}/vendor")
+def expense_vendor(user: User, key: str, data: vendors.Link):
+    return atomic(lambda: vendors.link(access.admin(user), key, data))
 
 
 app.include_router(router)

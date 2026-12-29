@@ -1,10 +1,20 @@
 "use client";
-import { useRef, useState } from "react";
-import { api, Icon } from "../shared";
+import { useEffect, useState } from "react";
+import { api, Brand } from "../shared";
 
+export function LoadingFields() {
+  return (
+    <div aria-hidden="true" className="loadingFields">
+      <div className="placeholder" />
+      <div className="placeholder" />
+      <div className="placeholder" />
+      <div className="placeholder" />
+    </div>
+  );
+}
 type Info = { email: string; name: string };
 export default function Profile() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [saved, setSaved] = useState(false);
   const [info, setInfo] = useState<Info>(),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -19,48 +29,65 @@ export default function Profile() {
       setBusy(false);
     }
   }
-  function open() {
-    setInfo(undefined);
-    dialog.current?.showModal();
-    run(async () => setInfo(await api<Info>("me")));
-  }
+  useEffect(() => {
+    let version = 0;
+    function refresh() {
+      const current = ++version;
+      api<Info>("me")
+        .then((value) => {
+          if (current === version) {
+            setInfo(value);
+            setError("");
+          }
+        })
+        .catch((e) => {
+          if (current === version) {
+            setInfo(undefined);
+            setError(e.message);
+          }
+        });
+    }
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      version++;
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
   return (
-    <>
-      <button className="back" onClick={open}>
-        <Icon name="user" />
-        My profile
-      </button>
-      <dialog
-        ref={dialog}
-        aria-labelledby="profile-title"
-        onKeyDown={(e) => e.stopPropagation()}
-      >
-        <div className="dialogHead">
-          <h2 id="profile-title">My profile</h2>
-          <button
-            aria-label="Close profile"
-            className="dismiss"
-            onClick={() => dialog.current?.close()}
-          >
-            <Icon name="x" />
-          </button>
-        </div>
+    <main className="setup">
+      <header className="loginBar">
+        <Brand />
+        <a className="back" href="#">
+          Back to dashboard
+        </a>
+      </header>
+      <section className="card profilePage">
+        <h1>My profile</h1>
+        {!info && !error && (
+          <div role="status" aria-label="Loading profile">
+            <LoadingFields />
+          </div>
+        )}
         {info && (
           <>
             <p>{info.email}</p>
             <form
+              key={info.email}
               onSubmit={(e) => {
                 e.preventDefault();
                 const name = new FormData(e.currentTarget).get("name");
                 run(async () => {
                   await api("me", { name }, "PATCH");
-                  dialog.current?.close();
+                  setSaved(true);
                 });
               }}
             >
               <label>
                 Display name
                 <input
+                  disabled={busy}
+                  onChange={() => setSaved(false)}
                   required
                   maxLength={60}
                   name="name"
@@ -71,12 +98,24 @@ export default function Profile() {
                 Save name
               </button>
             </form>
-            <div>
+            {saved && <p role="status">Name saved</p>}
+            <details>
+              <summary>Manage sessions</summary>
+              <p>
+                Signing out everywhere ends your sessions on this device and all
+                other devices.
+              </p>
               <button
                 className="link danger"
                 disabled={busy}
                 onClick={() =>
                   run(async () => {
+                    if (
+                      !window.confirm(
+                        "Sign out on all devices, including this one?",
+                      )
+                    )
+                      return;
                     await api("auth/logout-all", {});
                     location.replace("/login");
                   })
@@ -84,7 +123,7 @@ export default function Profile() {
               >
                 Sign out everywhere
               </button>
-            </div>
+            </details>
           </>
         )}
         {busy && <p role="status">Please wait…</p>}
@@ -93,7 +132,7 @@ export default function Profile() {
             {error}
           </p>
         )}
-      </dialog>
-    </>
+      </section>
+    </main>
   );
 }

@@ -64,6 +64,8 @@ def initialize():
         "guests",
         "event_attendance",
         "expenses",
+        "vendors",
+        "vendor_event_links",
         "invitation_designs",
         "public_links",
         "notifications",

@@ -14,11 +14,16 @@ export async function api<T = unknown>(
   path: string,
   body?: unknown,
   method = body === undefined ? "GET" : "POST",
+  invitation?: string,
 ): Promise<T> {
   const r = await fetch("/api/v1/" + path, {
     method,
     cache: "no-store",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(invitation ? { "X-Invitation": invitation } : {}),
+    },
+    credentials: invitation ? "omit" : "same-origin",
     body: JSON.stringify(body),
   });
   if (r.status === 401) location.replace("/login");

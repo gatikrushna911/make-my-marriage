@@ -1,6 +1,8 @@
 # Make My Marriage | Daily tracker
 
-**Next task - AUTH-07** Test Continue with Google directly at http://localhost:3300/login using the existing OTP account. Confirm dashboard access. No linking or OTP prerequisite.
+**Development paused at the vendor management checkpoint.** Shopping and the remaining roadmap are deferred until requested.
+
+**Pending verification - AUTH-07** Test Continue with Google directly at http://localhost:3300/login using the existing OTP account. Confirm dashboard access. No linking or OTP prerequisite.
 
 Update this sheet on each workday in India time. Keep completed rows and append daily notes. A blocked provider check should not hold up independent work.
 
@@ -55,5 +57,21 @@ Update this sheet on each workday in India time. Keep completed rows and append 
 | 2026-12-29 | Enabled real Google client and restarted API. | Edge loaded Google login and linking buttons on localhost. Email remains enabled. No account selected or OTP sent. | Test live linking on localhost. |
 | 2026-12-29 | Replaced manual linking with two direct sign-in options. | Same verified address retained profile and wedding across methods. Conflicting Google subject rejected. | Await live Google sign-in confirmation. |
 | 2026-12-29 | Prepared the authentication and planner scaffold checkpoint on dev. | Credentials excluded. | Confirm live Google sign-in, then review wedding onboarding. |
+| 2026-12-29 | Home checks the session. Dashboard profile stays open after save. Global sign-out requires confirmation. | Build and isolated browser suite passed including logo, reload, dashboard return and name persistence. | Confirm live Google sign-in. |
+| 2026-12-29 | Added page transitions, branded loading placeholders and direct profile loading. | Production build passed. Edge desktop and mobile with simulated 850 ms API latency passed Home, profile, dashboard, browser Back and logo navigation. | Confirm live Google sign-in. |
+| 2026-12-29 | Wedding dashboard overview implemented with upcoming ceremonies, priority tasks, RSVP counts, budget outlook, team and planning reminders. | Production build, checks/dashboard.mjs at four widths and isolated Atlas checks/app.mjs passed. | Review dashboard, then plan event editing. Live Google check remains open. |
+| 2026-12-29 | Event management implemented for partners. Add, edit, reschedule and cancel ceremonies. Main Wedding date syncs to the banner. | Build, four dashboard widths and isolated Atlas browser tests passed including stale edit protection and reload. | Review Events, then plan guest management. |
+| 2026-12-29 | Guest management and RSVP implemented. Household editor, event limits, private 30-day links, revocation, mobile replies and partner corrections. | Build, dashboard widths, isolated Atlas browser suite and test_household_scope_and_forecast passed. | Review Guests locally. Public deployment needed for external guests. Live Google confirmation pending. |
+| 2026-12-29 | Task management implemented. Partner assignments, priorities, IST deadlines, ceremony filters, owner status updates and reassignment. | Production build, four dashboard widths, five isolated API checks and full Atlas browser flow passed, including removal and completion history. | Review Tasks, then plan expenses. Live Google confirmation pending. |
+| 2026-12-29 | Partner budget editing, event expenses, meal rates, payment history, unpaid voids and overrun indicators implemented. | Build, four dashboard widths, five focused Atlas tests and browser flow passed, including retry, overpayment and forecast replacement. | Review Budget. Live Google confirmation still pending. |
+| 2026-12-29 | In-app reminders for ceremonies, tasks, pending RSVPs, outstanding payments and budget overruns. Personal read receipts and pending household preview. No reminder sends. | Production build, four responsive widths, four focused API tests and isolated Atlas browser suite passed. | Review the bell and Guests preview. Live Google confirmation pending. |
+| 2026-12-29 | Vendor management implemented. Partner-only contacts, quote comparison, booking status, multi-ceremony assignments and linked expenses with payment history. | Build, four responsive widths, five focused Atlas tests and full mobile browser flow passed. | Review Vendors. Live Google confirmation pending. |
+| 2026-12-29 | Paused new feature development after reviewing the shopping PRD. | Shopping is documented only. Existing planner work is ready for the dev checkpoint. | Await direction before starting deferred work. |
+
+## Deferred roadmap
+
+- Shopping and purchases. Plan items, quantities and estimates, assign buyers, track partial purchases and link each purchase to one expense. Define buyer permissions and API contracts before implementation.
+- Catering headcount handoff, household imports with duplicate review and vendor discovery.
+- Invitation designs, public wedding site, gallery sharing, documents and receipts, and livestream integration.
 
 **Status key** - Done means the listed acceptance checks passed. Implemented means the code is in place and a live check remains. Blocked means the listed external setup is needed.

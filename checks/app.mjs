@@ -81,6 +81,111 @@ try {
   await button(a, "Create wedding").click();
   await a.locator(".stats").waitFor();
   await fits(a);
+  await button(a, "Events").click();
+  await button(a, "Add event").click();
+  await a.setViewportSize({ width: 390, height: 840 });
+  await fits(a);
+  for (const [field, value] of Object.entries({
+    name: "Welcome dinner",
+    day: "2027-11-19",
+    time: "18:45",
+    venue: "Garden",
+    description: "Meet by the gate",
+  })) {
+    await a.locator("[name=" + field + "]").fill(value);
+  }
+  await button(a, "Save event").click();
+  await button(a, "Edit Welcome dinner").click();
+  assert.equal(await a.locator("[name=time]").inputValue(), "18:45");
+  await a.locator("[name=venue]").fill("Terrace");
+  await button(a, "Save changes").click();
+  await a.getByText("Terrace", { exact: true }).waitFor();
+  await a.reload();
+  await button(a, "Events").click();
+  await a.getByText("Terrace", { exact: true }).waitFor();
+  await fits(a);
+  const eventRows = await (await a.request.get(base + "/api/v1/events")).json();
+  const dinner = eventRows.find((e) => e.name === "Welcome dinner");
+  assert.equal(dinner.confirmed, 0);
+  assert.equal(dinner.pending, 0);
+  const stale = await a.request.patch(base + "/api/v1/events/" + dinner.id, {
+    headers: { Origin: base },
+    data: { status: "cancelled", revision: 0 },
+  });
+  assert.equal(stale.status(), 409);
+  a.once("dialog", (d) => d.accept());
+  await button(a, "Cancel Welcome dinner").click();
+  await button(a, "Edit Welcome dinner").waitFor({ state: "detached" });
+  await button(a, "Edit Wedding").click();
+  await a.locator("[name=day]").fill("2027-11-21");
+  await button(a, "Save changes").click();
+  await a.locator(".banner").getByText("21 November 2027").waitFor();
+  await a.setViewportSize({ width: 1366, height: 768 });
+  await button(a, "Overview").click();
+  console.log(
+    "PASS event create, edit, reload, stale cancellation, cancel and wedding reschedule",
+  );
+  await button(a, "Guests").click();
+  await button(a, "Add household").click();
+  await a.getByLabel("Household name").fill("Sharma family");
+  await a.getByLabel("Adults", { exact: true }).fill("2");
+  await a.getByLabel("Children", { exact: true }).fill("1");
+  await a.getByRole("checkbox", { name: "Wedding", exact: true }).check();
+  await a.getByLabel("Maximum").fill("2");
+  await button(a, "Save household").click();
+  await a.getByText("Household saved.").waitFor();
+  await button(a, "Preview RSVP reminders").click();
+  await a.locator(".previewBox").getByText("Sharma family").waitFor();
+  await button(a, "Close preview").click();
+  await a.locator(".householdList summary").first().click();
+  a.once("dialog", (d) => d.accept());
+  await button(a, "Create RSVP link").click();
+  {
+    const url = await a.getByLabel("Private RSVP link").inputValue();
+    const guest = await browser.newPage({
+      viewport: { width: 375, height: 812 },
+    });
+    guest.setDefaultTimeout(8000);
+    await guest.goto(url);
+    await guest.getByText("Wedding", { exact: true }).waitFor();
+    assert.equal(await guest.locator(".replyBox").count(), 1);
+    await guest.getByLabel("RSVP").selectOption("declined");
+    await button(guest, "Save reply").click();
+    await guest
+      .getByText("Current reply: declined", { exact: false })
+      .waitFor();
+    await guest.getByLabel("RSVP").selectOption("accepted");
+    await guest.getByLabel("Children").fill("1");
+    await button(guest, "Save reply").click();
+    await guest.getByText("Choose between 1 and 2 guests.").waitFor();
+    await guest.getByLabel("Adults").fill("1");
+    await button(guest, "Save reply").click();
+    await guest
+      .getByText("Current reply: accepted (2)", { exact: false })
+      .waitFor();
+    await fits(guest);
+    await guest.reload();
+    await guest
+      .getByText("Current reply: accepted (2)", { exact: false })
+      .waitFor();
+    await a.reload();
+    await a.locator(".stats").waitFor();
+    assert.equal(await a.locator(".stat strong").nth(1).innerText(), "2");
+    await button(a, "Guests").click();
+    await a.locator(".householdList summary").first().click();
+    a.once("dialog", (d) => d.accept());
+    await button(a, "Revoke link").click();
+    await a.getByText("Link revoked.").waitFor();
+    await guest.reload();
+    await guest
+      .getByText("This invitation has expired or been revoked.")
+      .waitFor();
+    await guest.close();
+  }
+  await button(a, "Overview").click();
+  console.log(
+    "PASS household, mobile guest reply, headcount limit, reload and revocation",
+  );
   await button(a, "Invite").click();
   const address = "partner" + run + "@example.com";
   await a.locator("[name=email]").fill(address);
@@ -93,10 +198,17 @@ try {
   await c.getByLabel("Display name").fill("Sam");
   assert.equal(await c.getByRole("button", { name: /^Link / }).count(), 0);
   await button(c, "Save name").click();
-  await c.locator("dialog").waitFor({ state: "hidden" });
+  await c.getByText("Name saved").waitFor();
+  await c.locator(".brand").click();
+  await button(c, "My profile").waitFor();
+  await c.reload();
+  await button(c, "Dashboard").first().click();
+  await c.waitForURL("**/dashboard");
   await button(c, "My profile").click();
   await c.getByLabel("Display name").waitFor();
   assert.equal(await c.getByLabel("Display name").inputValue(), "Sam");
+  await c.getByText("Manage sessions").click();
+  c.once("dialog", (d) => d.accept());
   await button(c, "Sign out everywhere").click();
   await c.waitForURL("**/login");
   const b = await login("partner", 320, 568);
@@ -104,6 +216,107 @@ try {
   await b.locator(".stats").waitFor();
   assert.match(await b.locator(".banner").innerText(), /Priya and Dev/);
   await fits(b);
+  await button(b, "Tasks").click();
+  await button(b, "Add task").click();
+  await fits(b);
+  await b.getByLabel("Task title").fill("Confirm flowers");
+  await b
+    .locator(".taskEditor select[name=event]")
+    .selectOption({ label: "Wedding" });
+  await b.locator(".taskEditor select[name=priority]").selectOption("high");
+  await b.getByLabel("Due date").fill("2027-11-19");
+  await button(b, "Save task").click();
+  await button(b, "Mine").click();
+  await b.locator(".workItem summary").click();
+  await fits(b);
+  await button(b, "Edit task").click();
+  await b.getByLabel("Task title").fill("Confirm wedding flowers");
+  await button(b, "Save changes").click();
+  await b.locator(".workItem summary").click();
+  await b.locator(".workActions select").selectOption("completed");
+  await b.getByText("1 of 1 completed").waitFor();
+  await button(b, "Completed").click();
+  await b.locator(".workItem summary").click();
+  await b.locator(".workActions select").selectOption("in_progress");
+  await b.getByText("0 of 1 completed").waitFor();
+  await b.reload();
+  await button(b, "Tasks").click();
+  await b.getByText("Confirm wedding flowers", { exact: true }).waitFor();
+  await b.locator(".workMeta").filter({ hasText: "In progress" }).waitFor();
+  console.log("PASS mobile task create, edit, complete, reopen, reload");
+  await button(b, "Budget").click();
+  await button(b, "Edit budget").click();
+  await b.getByLabel("Wedding budget (INR)").fill("10000");
+  await button(b, "Save budget").click();
+  await button(b, "Add expense").click();
+  await b.getByLabel("Expense or vendor name").fill("Garden booking");
+  await b.getByLabel("Category").fill("Venue");
+  await b.getByLabel("Agreed amount (INR)").fill("12000.50");
+  await fits(b);
+  await button(b, "Save expense").click();
+  await b.locator(".costOver").first().waitFor();
+  await b
+    .locator(".costItem summary")
+    .filter({ hasText: "Garden booking" })
+    .click();
+  await b.getByLabel("Payment amount (INR)").fill("12500");
+  await button(b, "Record payment").click();
+  await b.locator(".costItem [role=alert]").waitFor();
+  await b.getByLabel("Payment amount (INR)").fill("2500.25");
+  await button(b, "Record payment").click();
+  await b.getByText("Payment history", { exact: true }).waitFor();
+  await fits(b);
+  await b.reload();
+  await button(b, "Budget").click();
+  assert.match(await b.locator(".costGrid").innerText(), /9,500.25/);
+  console.log("PASS mobile budget, overrun, deposit, overpayment and reload");
+  await button(b, "Planning reminders").click();
+  await b.locator(".reminderOpen").filter({ hasText: "outstanding" }).waitFor();
+  await button(b, "Mark all as read").click();
+  await b.getByText("0 unread", { exact: true }).waitFor();
+  await b.reload();
+  await button(b, "Planning reminders").click();
+  await b.getByText("0 unread", { exact: true }).waitFor();
+  await b.locator(".reminderOpen").filter({ hasText: "outstanding" }).click();
+  await b.locator(".costGrid").waitFor();
+  console.log("PASS RSVP preview, mobile read state, reminder navigation");
+  await button(b, "Overview").click();
+  await button(b, "Vendors").click();
+  await button(b, "Add vendor").click();
+  await b.getByLabel("Vendor name").fill("Lotus studio");
+  await b.locator(".vendorForm input[name=category]").fill("Photography");
+  await b.locator(".vendorForm select[name=status]").selectOption("booked");
+  await b.locator(".vendorForm input[name=amount]").fill("30000");
+  await b.getByRole("checkbox", { name: "Wedding", exact: true }).check();
+  await fits(b);
+  await button(b, "Save vendor").click();
+  await b.locator(".supplier>summary").click();
+  await button(b, "Add expense").click();
+  await fits(b);
+  await button(b, "Save expense").click();
+  await b.locator(".supplier .costItem summary").click();
+  await b.getByLabel("Payment amount (INR)").fill("5000");
+  await button(b, "Record payment").click();
+  await b
+    .locator(".vendorTotals")
+    .getByText(/25,000/)
+    .waitFor();
+  await fits(b);
+  await b.reload();
+  await button(b, "Budget").click();
+  await b
+    .locator(".costGrid")
+    .locator("div")
+    .filter({ hasText: "Committed" })
+    .getByText(/42,000[.]50/)
+    .waitFor();
+  await button(b, "Vendors").click();
+  await b.locator(".supplier>summary").click();
+  await b
+    .locator(".vendorTotals")
+    .getByText(/25,000/)
+    .waitFor();
+  console.log("PASS mobile vendor, package, deposit, balance and reload");
   for (const name of ["Tasks", "Events", "Guests", "Budget", "Overview"]) {
     await button(b, name).click();
     await fits(b);
@@ -113,6 +326,18 @@ try {
   a.once("dialog", (d) => d.accept());
   await button(a, "Remove").click();
   await button(a, "Remove").waitFor({ state: "detached" });
+  await button(a, "Tasks").click();
+  await button(a, "Unassigned").click();
+  await a.locator(".workItem summary").click();
+  await button(a, "Assign task").click();
+  await a.locator("select[name=owner]").selectOption({ index: 1 });
+  await button(a, "Save changes").click();
+  await button(a, "Mine").click();
+  await a.locator(".workItem summary").click();
+  a.once("dialog", (d) => d.accept());
+  await button(a, "Cancel task").click();
+  await a.getByText("0 of 0 completed").waitFor();
+  console.log("PASS removed planner reassignment and cancellation");
   await b.reload();
   await b.locator(".choicePanel").waitFor();
   assert(!/Priya/.test(await b.locator("body").innerText()));

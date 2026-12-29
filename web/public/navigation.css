@@ -1,0 +1,50 @@
+html {
+  background-color: #faf9f3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
+  }
+  .placeholder {
+    animation: breathe 1.3s ease-in-out infinite alternate;
+  }
+  @keyframes breathe {
+    to {
+      opacity: 0.5;
+    }
+  }
+}
+.placeholder {
+  background: #e4ebe5;
+  border-radius: 8px;
+  height: 18px;
+}
+.titleLine {
+  width: 52%;
+  height: 42px;
+}
+.loadingFields {
+  margin-top: 16px;
+  display: grid;
+  gap: 18px;
+  padding-bottom: 20px;
+}
+.loadingFields > :first-child {
+  width: 62%;
+}
+.loadingFields > :nth-child(2) {
+  height: 46px;
+  margin-top: 24px;
+}
+.loadingFields > :nth-child(3) {
+  height: 50px;
+  border-radius: 30px;
+}
+.loadingFields > :last-child {
+  width: 44%;
+  margin-top: 24px;
+}

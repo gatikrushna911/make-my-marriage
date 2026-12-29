@@ -1,6 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Profile from "./profile";
+import ReminderBell, { type Reminder } from "./reminders";
+import Vendors, { type Vendor } from "./vendors";
+import Budget, { type Finances, money } from "./budget";
+import Tasks, { type Task } from "./tasks";
+import Guests from "./guests";
+import EventList, { type Ceremony } from "./events";
+import Profile, { LoadingFields } from "./profile";
 import { api, Brand, Icon } from "../shared";
 
 const roles = { admin: "Partner", manager: "Organizer", member: "Helper" };
@@ -15,27 +21,17 @@ type Plan = {
   state: "ready";
   role: Role;
   email: string;
-  day: string;
-  city: string;
+  day: string | null;
+  city: string | null;
   unread: number;
+  reminders: Reminder[];
   couple: { partner1_name: string; partner2_name: string };
-  events: {
-    id: string;
-    name: string;
-    date: string;
-    venue: string;
-    confirmed?: number;
-    pending?: number;
-  }[];
-  tasks: { title: string; due: string; status: string; unassigned: boolean }[];
+  events: Ceremony[];
+  tasks: Task[];
   team?: { members: Person[]; pending: Person[]; partner_open: boolean };
   households?: string[];
-  summary?: {
-    budget_paise: number;
-    committed_paise: number;
-    balance_paise: number;
-    paid_paise: number;
-    projected_paise: number;
+  vendors?: Vendor[];
+  summary?: Finances & {
     wedding_guests: number;
     total_tasks: number;
     completed_tasks: number;
@@ -43,8 +39,8 @@ type Plan = {
 };
 type Data = Setup | Plan;
 type Save = (path: string, body?: unknown, method?: string) => Promise<boolean>;
-const tabs = ["Overview", "Events", "Guests", "Tasks", "Budget"];
-const icons = ["home", "calendar", "guests", "tasks", "wallet"];
+const tabs = ["Overview", "Events", "Guests", "Tasks", "Budget", "Vendors"];
+const icons = ["home", "calendar", "guests", "tasks", "wallet", "pin"];
 const day = (s: string) =>
   new Date(s).toLocaleDateString("en-GB", {
     timeZone: "Asia/Kolkata",
@@ -52,12 +48,17 @@ const day = (s: string) =>
     month: "long",
     year: "numeric",
   });
-const money = (n: number) => "₹" + (n / 100).toLocaleString("en-IN");
-
 export default function Dashboard() {
   const [data, setData] = useState<Data>(),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [profile, setProfile] = useState(false);
+  useEffect(() => {
+    const sync = () => setProfile(location.hash === "#profile");
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const version = useRef(0);
   async function load() {
     const v = ++version.current;
@@ -77,16 +78,22 @@ export default function Dashboard() {
       setData(undefined);
     }
     function refresh() {
+      if (location.hash === "#profile") {
+        version.current++;
+        return;
+      }
       void load();
     }
     function restore(e: PageTransitionEvent) {
       if (e.persisted) location.reload();
     }
     refresh();
+    window.addEventListener("hashchange", refresh);
     window.addEventListener("focus", refresh);
     window.addEventListener("pagehide", clear);
     window.addEventListener("pageshow", restore);
     return () => {
+      window.removeEventListener("hashchange", refresh);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("pagehide", clear);
       window.removeEventListener("pageshow", restore);
@@ -113,6 +120,23 @@ export default function Dashboard() {
       setBusy(false);
     }
   };
+  if (profile) return <Profile />;
+  if (!data && !error)
+    return (
+      <main className="setup">
+        <header className="loginBar">
+          <Brand />
+        </header>
+        <section
+          className="card profilePage"
+          role="status"
+          aria-label="Opening your planner"
+        >
+          <div className="placeholder titleLine" />
+          <LoadingFields />
+        </section>
+      </main>
+    );
   if (!data)
     return (
       <main className="loading">
@@ -129,10 +153,17 @@ export default function Dashboard() {
         )}
       </main>
     );
+
   const out = (
     <>
       {" "}
-      <Profile />
+      <button
+        className="back"
+        disabled={busy}
+        onClick={() => (location.hash = "profile")}
+      >
+        <Icon name="user" /> My profile
+      </button>
       <button
         disabled={busy}
         className="back"
@@ -363,16 +394,52 @@ function Workspace({
   const s = d.summary,
     team = d.team;
   const { partner1_name: a, partner2_name: b } = d.couple;
-  const days = Math.round(
-    (Date.parse(
-      new Date(d.day).toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" }),
-    ) -
-      Date.parse(
-        new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" }),
-      )) /
-      86400000,
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+  const [reminders, setReminders] = useState(false);
+  const ist = { timeZone: "Asia/Kolkata" };
+  const calendarDate = (time: number | string) =>
+    new Date(time).toLocaleDateString("sv-SE", ist);
+  const days = d.day
+    ? (Date.parse(calendarDate(d.day)) - Date.parse(calendarDate(now))) /
+      86400000
+    : null;
+  const upcoming = d.events
+    .filter((e) => Date.parse(e.date) >= now)
+    .sort((x, y) => Date.parse(x.date) - Date.parse(y.date));
+  const open = d.tasks
+    .filter((t) => t.status !== "completed")
+    .sort((x, y) => Date.parse(x.due) - Date.parse(y.due));
+  const pending = d.events.find((e) => e.name === "Wedding")?.pending ?? 0;
+  const over = s ? s.projected_paise - s.budget_paise : 0;
+  const meter = (value: number, total: number) => (
+    <span className="barMeter" aria-hidden="true">
+      <i
+        style={{
+          width: (total ? Math.min(100, (100 * value) / total) : 0) + "%",
+        }}
+      />
+    </span>
   );
+  function cap(title: string, target: number, label = "View all") {
+    return (
+      <div className="cap">
+        <h3>{title}</h3>
+        <button
+          className="link"
+          aria-label={label + " ? " + title}
+          onClick={() => select(target)}
+        >
+          {label}
+        </button>
+      </div>
+    );
+  }
   function select(i: number) {
+    setReminders(false);
     setTab(i);
     setMenu(false);
   }
@@ -409,46 +476,24 @@ function Workspace({
     </section>
   );
   const tasks = (
-    <section className="card">
-      <div className="cap">
-        <h3>{s ? "Tasks" : "My work"}</h3>
-      </div>
-      {!d.tasks.length && <p className="empty">No tasks yet.</p>}
-      {d.tasks.map((t, i) => (
-        <div key={i} className="row">
-          <span className="mainCell">
-            <b>{t.title}</b>
-            <small>
-              {t.unassigned ? "Unassigned · " : ""}
-              {
-                (
-                  {
-                    todo: "To do",
-                    in_progress: "In progress",
-                    completed: "Completed",
-                  } as Record<string, string>
-                )[t.status]
-              }
-            </small>
-          </span>
-          <span
-            className={
-              t.status !== "completed" && Date.parse(t.due) < Date.now()
-                ? "late"
-                : "due"
-            }
-          >
-            {day(t.due)}
-          </span>
-        </div>
-      ))}
-    </section>
+    <Tasks
+      items={d.tasks}
+      events={d.events}
+      members={team?.members}
+      email={d.email}
+      busy={busy}
+      save={save}
+      now={now}
+    />
   );
   return (
     <div
       className={"dashboard " + (!s ? "helper" : "")}
       onKeyDown={(e) => {
-        if (e.key === "Escape") setMenu(false);
+        if (e.key === "Escape") {
+          setMenu(false);
+          setReminders(false);
+        }
       }}
     >
       <header className="appBar">
@@ -470,10 +515,37 @@ function Workspace({
             </nav>
           )}
           <div className="tools">
+            <ReminderBell
+              open={reminders}
+              toggle={() => {
+                setMenu(false);
+                setReminders(!reminders);
+              }}
+              items={d.reminders}
+              busy={busy}
+              save={save}
+              go={(target) => {
+                const index = { tasks: 3, events: 1, budget: 4, guests: 2 }[
+                  target
+                ];
+                if (s) select(index);
+                else {
+                  setReminders(false);
+                  document
+                    .getElementById(
+                      target === "tasks" ? "assigned-tasks" : "assigned-events",
+                    )
+                    ?.scrollIntoView({ block: "start" });
+                }
+              }}
+            />
             <button
               className="profile tool"
               aria-expanded={menu}
-              onClick={() => setMenu(!menu)}
+              onClick={() => {
+                setReminders(false);
+                setMenu(!menu);
+              }}
             >
               <Icon name="user" />
               Account <Icon name="down" />
@@ -485,7 +557,7 @@ function Workspace({
                   {roles[d.role]} · {d.unread} unread
                 </small>
                 {team && (
-                  <button onClick={() => select(5)}>
+                  <button onClick={() => select(6)}>
                     <Icon name="guests" />
                     Planning team
                   </button>
@@ -512,19 +584,23 @@ function Workspace({
           <div className="subline">
             <span>
               <Icon name="calendar" />
-              {day(d.day)}
+              {d.day ? day(d.day) : "Date undecided"}
             </span>
             <span>
               <Icon name="pin" />
-              {d.city}
+              {d.city || "City undecided"}
             </span>
             <span>
               <Icon name="heart" />
-              {days > 0
-                ? days + " days to go"
-                : days === 0
-                  ? "Wedding day"
-                  : "Married"}
+              {days === null
+                ? "Planning underway"
+                : days === 1
+                  ? "1 day to go"
+                  : days > 0
+                    ? days + " days to go"
+                    : days === 0
+                      ? "Wedding day"
+                      : "Married"}
             </span>
           </div>
         </div>
@@ -533,7 +609,10 @@ function Workspace({
         className="scrollPane"
         key={tab}
         tabIndex={0}
-        onClick={() => setMenu(false)}
+        onClick={() => {
+          setMenu(false);
+          setReminders(false);
+        }}
       >
         <div className="content">
           {warning}
@@ -544,7 +623,7 @@ function Workspace({
                 : roles[d.role]}
             </h2>
             {s && tab === 0 && (
-              <button className="primary small" onClick={() => select(5)}>
+              <button className="primary small" onClick={() => select(6)}>
                 <Icon name="plus" />
                 Invite
               </button>
@@ -552,8 +631,8 @@ function Workspace({
           </div>
           {!s ? (
             <div className="columns">
-              {tasks}
-              {events}
+              <div id="assigned-tasks">{tasks}</div>
+              <div id="assigned-events">{events}</div>
             </div>
           ) : (
             <>
@@ -564,7 +643,7 @@ function Workspace({
                       d.events.length,
                       s.wedding_guests,
                       s.completed_tasks + " / " + s.total_tasks,
-                      money(s.balance_paise),
+                      money(s.committed_paise),
                     ].map((n, i) => (
                       <button
                         className="stat"
@@ -580,7 +659,7 @@ function Workspace({
                               "Events",
                               "Wedding guests",
                               "Tasks done",
-                              "Still due",
+                              "Committed",
                             ][i]
                           }
                         </span>
@@ -588,68 +667,159 @@ function Workspace({
                         <span className="statNote">
                           {
                             [
-                              "Ceremonies",
-                              "Confirmed people",
-                              "Completed",
-                              "Booked costs",
+                              upcoming.length + " upcoming",
+                              pending + " pending replies",
+                              s.total_tasks
+                                ? meter(s.completed_tasks, s.total_tasks)
+                                : "No tasks yet",
+                              money(s.balance_paise) + " still due",
                             ][i]
                           }
                         </span>
                       </button>
                     ))}
                   </div>
-                  <div className="columns">
-                    {events}
-                    {tasks}
+                  <div className="columns overviewCards">
+                    <section className="card">
+                      {cap("Upcoming events", 1)}
+                      {!upcoming.length && (
+                        <p className="empty">
+                          No upcoming ceremonies. View all to see the full
+                          schedule.
+                        </p>
+                      )}
+                      {upcoming.slice(0, 3).map((e) => {
+                        const date = new Date(e.date);
+                        return (
+                          <div className="row eventRow" key={e.id}>
+                            <time
+                              className="dateTile"
+                              dateTime={e.date}
+                              aria-label={day(e.date)}
+                            >
+                              <b>
+                                {date.toLocaleDateString("en-GB", {
+                                  ...ist,
+                                  day: "2-digit",
+                                })}
+                              </b>
+                              <small>
+                                {date.toLocaleDateString("en-GB", {
+                                  ...ist,
+                                  month: "short",
+                                })}
+                              </small>
+                            </time>
+                            <span className="mainCell">
+                              <b>{e.name}</b>
+                              <small>{e.venue || "Venue undecided"}</small>
+                            </span>
+                            <span className="due">
+                              {date.toLocaleTimeString("en-IN", {
+                                ...ist,
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}{" "}
+                              IST
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </section>
+                    <section className="card">
+                      {cap("Priority tasks", 3)}
+                      {!open.length && (
+                        <p className="empty">
+                          {d.tasks.length
+                            ? "All tasks completed."
+                            : "No tasks yet."}
+                        </p>
+                      )}
+                      {open.slice(0, 3).map((t, i) => (
+                        <div className="row" key={i}>
+                          <span className="mainCell">
+                            <b>{t.title}</b>
+                            <small>
+                              {t.status === "in_progress"
+                                ? "In progress"
+                                : "To do"}
+                              {t.priority === "high" && " / High priority"}
+                              {t.unassigned ? " / Unassigned" : ""}
+                            </small>
+                          </span>
+                          <time
+                            dateTime={t.due}
+                            className={Date.parse(t.due) < now ? "late" : "due"}
+                          >
+                            {Date.parse(t.due) < now ? "Overdue" : "Due"} \u00b7{" "}
+                            {day(t.due)}
+                          </time>
+                        </div>
+                      ))}
+                    </section>
+                    <section className="card">
+                      {cap("Budget outlook", 4, "Details")}
+                      <div className="line">
+                        <span>Projected cost</span>
+                        <b>{money(s.projected_paise)}</b>
+                      </div>
+                      {s.budget_paise ? (
+                        <>
+                          {meter(s.projected_paise, s.budget_paise)}
+                          <div className="line">
+                            <span>Budget \u00b7 {money(s.budget_paise)}</span>
+                            <b className={over > 0 ? "late" : ""}>
+                              {money(Math.abs(over))}{" "}
+                              {over > 0 ? "over" : "left"}
+                            </b>
+                          </div>
+                        </>
+                      ) : (
+                        <p className="empty">No budget set.</p>
+                      )}
+                    </section>
+                    {team && (
+                      <section className="card">
+                        {cap("Planning team", 6, "Manage")}
+                        <div className="line">
+                          <span>Active planners</span>
+                          <b>{team.members.length}</b>
+                        </div>
+                        <div className="line">
+                          <span>Pending invitations</span>
+                          <b>{team.pending.length}</b>
+                        </div>
+                      </section>
+                    )}
                   </div>
                 </>
               )}
-              {tab === 1 && events}
+              {tab === 1 && (
+                <EventList events={d.events} save={save} busy={busy} />
+              )}
               {tab === 3 && tasks}
               {tab === 2 && (
-                <div className="columns">
-                  <section className="card">
-                    <h3>Households</h3>
-                    {d.households?.length ? (
-                      d.households.map((n, i) => (
-                        <div key={i} className="line">
-                          {n}
-                        </div>
-                      ))
-                    ) : (
-                      <p className="empty">No households yet.</p>
-                    )}
-                  </section>
-                  {events}
-                </div>
+                <Guests events={d.events} busy={busy} save={save} />
               )}
               {tab === 4 && (
-                <section className="card">
-                  {[
-                    s.budget_paise,
-                    s.committed_paise,
-                    s.paid_paise,
-                    s.balance_paise,
-                    s.projected_paise,
-                  ].map((n, i) => (
-                    <div key={i} className="line">
-                      <span>
-                        {
-                          [
-                            "Wedding budget",
-                            "Committed",
-                            "Paid",
-                            "Still due",
-                            "Projected",
-                          ][i]
-                        }
-                      </span>
-                      <b>{money(n)}</b>
-                    </div>
-                  ))}
-                </section>
+                <Budget
+                  vendors={d.vendors ?? []}
+                  data={s}
+                  events={d.events}
+                  save={save}
+                  busy={busy}
+                />
               )}
-              {tab === 5 && team && (
+              {tab === 5 && (
+                <Vendors
+                  vendors={d.vendors ?? []}
+                  bills={s.bills ?? []}
+                  events={d.events}
+                  busy={busy}
+                  save={save}
+                />
+              )}
+              {tab === 6 && team && (
                 <div className="columns">
                   <section className="card">
                     <h3>Invite a planner</h3>

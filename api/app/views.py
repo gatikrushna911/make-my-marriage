@@ -24,6 +24,8 @@ class Event(BaseModel):
     id: str
     name: str
     venue: str
+    description: str
+    revision: int
     date: datetime
 
 
@@ -33,6 +35,12 @@ class CountedEvent(Event):
 
 
 class Task(BaseModel):
+    id: str
+    owner: str | None
+    event: str | None
+    priority: str
+    description: str
+    revision: int
     title: str
     status: str
     due: datetime
@@ -44,6 +52,15 @@ class Couple(BaseModel):
     partner2_name: str
 
 
+class Reminder(BaseModel):
+    id: str
+    kind: str
+    target: str
+    title: str
+    detail: str | int | datetime
+    read: bool
+
+
 class Workspace(BaseModel):
     state: Literal["ready"]
     email: str
@@ -52,6 +69,7 @@ class Workspace(BaseModel):
     city: str | None
     tasks: list[Task]
     unread: int
+    reminders: list[Reminder]
 
 
 class Helper(Workspace):
@@ -80,7 +98,28 @@ class Team(BaseModel):
     partner_open: bool
 
 
+class PaymentView(BaseModel):
+    payment_id: str
+    amount_paise: int
+    paid_at: datetime
+
+
+class Bill(BaseModel):
+    vendor: str | None
+    id: str
+    name: str
+    category: str
+    kind: str
+    event: str | None
+    expense_date: datetime
+    amount_paise: int
+    version: int
+    payments: list[PaymentView]
+
+
 class Summary(BaseModel):
+    bills: list[Bill]
+    rates: dict[str, int]
     total_tasks: int
     completed_tasks: int
     wedding_guests: int
@@ -91,7 +130,20 @@ class Summary(BaseModel):
     projected_paise: int
 
 
+class VendorView(BaseModel):
+    id: str
+    name: str
+    category: str
+    phone: str
+    email: str
+    quote_paise: int | None
+    status: str
+    events: list[str]
+    revision: int
+
+
 class Partner(Workspace):
+    vendors: list[VendorView]
     role: Literal["admin"]
     events: list[CountedEvent]
     team: Team

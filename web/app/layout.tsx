@@ -9,6 +9,9 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN">
+      <head>
+        <link rel="stylesheet" href="/navigation.css" />
+      </head>
       <body>{children}</body>
     </html>
   );

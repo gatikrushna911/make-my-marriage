@@ -379,3 +379,197 @@ def test_delivery_error(monkeypatch):
     assert "proof" not in failed and failed["attempts"] == 0
     assert browser().post("auth/email/start", json={"email": email}).status_code == 429
     assert not db.users.find_one({"email": email})
+
+
+def test_household_scope_and_forecast():
+    from bson import Int64, ObjectId
+
+    planner = login("rsvp-host@example.com")
+    assert planner.post("weddings", json=plan).is_success
+    events = {e["name"]: e["id"] for e in planner.get("events").json()}
+    wedding = events["Wedding"]
+    db.events.update_one({"_id": ObjectId(wedding)}, {"$set": {"meal_rate_paise": Int64(25000)}})
+    family = dict(name="Test family", adults=2, children=1, side="both",
+                  invitations={wedding: 2})
+    gid = planner.post("households", json=family).json()["id"]
+    path = "households/" + gid
+    guest = browser()
+    guest.headers["X-Invitation"] = planner.post(path + "/link").json()["token"]
+    assert guest.get("households").status_code == 401
+    response = dict(adults=1, children=1, status="accepted", version=0)
+    assert guest.put("guest/attendance/" + events["Haldi"], json=response).status_code == 404
+    target = "guest/attendance/" + wedding
+    assert guest.put(target, json={**response, "adults": 2}).status_code == 422
+    assert guest.put(target, json=response).is_success
+    assert guest.put(target, json=response).status_code == 409
+    summary = planner.get("dashboard").json()["summary"]
+    assert summary["wedding_guests"] == 2 and summary["projected_paise"] == 50000
+    row = planner.get("households").json()[0]
+    family.update(revision=row["revision"], invitations={wedding: 2, events["Haldi"]: 1})
+    assert planner.patch(path, json=family).is_success
+    replies = guest.get("guest/invitation").json()["replies"]
+    assert {r["name"]: r["status"] for r in replies} == {"Wedding": "accepted", "Haldi": "pending"}
+    correction = dict(adults=0, children=0, status="declined", version=1)
+    assert planner.put("attendance/" + row["replies"][0]["id"], json=correction).is_success
+    assert planner.get("dashboard").json()["summary"]["projected_paise"] == 0
+
+
+@pytest.mark.parametrize("role", ["manager", "member"])
+def test_task_permissions(role):
+    host = login("task-host-" + role + "@example.com")
+    email = "task-" + role + "@example.com"
+    worker = login(email)
+    assert host.post("weddings", json=plan).is_success
+    offer = host.post("member-invitations", json={"email": email, "role": role}).json()
+    assert worker.post("member-invitations/" + offer["id"] + "/accept").is_success
+    data = host.get("dashboard").json()
+    team = data["team"]["members"]
+    assert worker.get("vendors").status_code == 403
+    assert "vendors" not in worker.get("dashboard").json()
+    assert worker.get("expenses").status_code == 403
+    assert worker.post("campaigns/preview").status_code == 403
+    assert worker.patch("budget", json={"expected_paise": 0, "budget_paise": 1}).status_code == 403
+    owner = next(m["id"] for m in team if m["email"] == email)
+    partner = next(m["id"] for m in team if m["email"] != email)
+    task = dict(title="Book music", priority="high", due="2027-02-01T10:30:00+05:30",
+                owner=owner, event=data["events"][0]["id"])
+    assert worker.post("tasks", json=task).status_code == 403
+    assert host.post("tasks", json={**task, "owner": task["event"]}).status_code == 422
+    assert host.post("tasks", json={**task, "event": owner}).status_code == 422
+    assert host.post("tasks", json=task).is_success
+    other = host.post("tasks", json={**task, "owner": partner}).json()["id"]
+    mine = worker.get("tasks").json()
+    assert len(mine) == 1
+    assert all(n["target"] in ("tasks", "events") for n in worker.get("notifications").json())
+    url = "tasks/" + mine[0]["id"]
+    change = dict(status="completed", revision=mine[0]["revision"])
+    assert worker.patch("tasks/" + other, json=change).status_code == 404
+    assert worker.patch(url, json={**task, "revision": change["revision"]}).status_code == 403
+    assert worker.patch(url, json={**change, "status": "cancelled"}).status_code == 403
+    assert worker.patch(url, json=change).is_success
+    assert host.patch(url, json=change).status_code == 409
+    assert host.get("dashboard").json()["summary"]["completed_tasks"] == 1
+    assert host.delete("members/" + owner).is_success
+    assert worker.patch(url, json=change).status_code == 403
+    assert host.get("dashboard").json()["summary"]["completed_tasks"] == 1
+
+
+def test_budget_and_payments():
+    a = login("budget@example.com")
+    assert a.post("weddings", json=plan).is_success
+    update = dict(expected_paise=plan["budget_paise"], budget_paise=40000)
+    assert a.patch("budget", json=update).is_success
+    assert a.patch("budget", json=update).status_code == 409
+    event = next(e["id"] for e in a.get("events").json() if e["name"] == "Wedding")
+    assert a.patch("events/" + event + "/meal-rate",
+                   json=dict(expected_paise=0, rate_paise=20000)).is_success
+    family = dict(name="Test family", side="both", adults=2, children=1, invitations={event: 2})
+    assert a.post("households", json=family).is_success
+    row = a.get("households").json()[0]["replies"][0]
+    assert a.put("attendance/" + row["id"], json=dict(status="accepted", version=0, adults=2, children=0)).is_success
+    assert a.get("expenses").json()["projected_paise"] == 40000
+    data = dict(name="Lunch", category="Catering", event=event, kind="meal_bill",
+                expense_date="2027-05-20", amount_paise=50050)
+    result = a.post("expenses", json=data)
+    assert result.status_code == 201
+    assert a.post("expenses", json=data).status_code == 409
+    path = "expenses/" + result.json()["id"]
+    assert a.get("expenses").json()["projected_paise"] == 50050
+    assert a.post(path + "/void", json={"version": 0}).is_success
+    assert a.get("expenses").json()["projected_paise"] == 40000
+    path = "expenses/" + a.post("expenses", json=data).json()["id"]
+    tx = dict(payment_id="deposit", version=0, amount_paise=10025)
+    url = path + "/payments"
+    first = a.post(url, json=tx)
+    assert first.is_success
+    assert a.post(url, json=tx).json() == first.json()
+    assert a.post(url, json={**tx, "amount_paise": 1}).status_code == 409
+    assert a.post(url, json={**tx, "payment_id": "other"}).status_code == 409
+    assert a.post(path + "/void", json={"version": 1}).status_code == 409
+    final = dict(payment_id="last", version=1, amount_paise=40025)
+    assert a.post(url, json={**final, "amount_paise": 40026}).status_code == 422
+    assert a.post(url, json=final).is_success
+    summary = a.get("expenses").json()
+    assert summary["balance_paise"] == 0 and summary["paid_paise"] == 50050
+    assert len(summary["bills"][0]["payments"]) == 2
+
+
+def test_reminders_and_preview():
+    host = login("notice-host@example.com")
+    other = login("notice-partner@example.com")
+    assert host.post("weddings", json={**plan, "day": "2090-03-10"}).is_success
+    offer = host.post("member-invitations", json={"email": "notice-partner@example.com", "role": "admin"}).json()
+    assert other.post("member-invitations/" + offer["id"] + "/accept").is_success
+    events = host.get("events").json()
+    family = dict(name="Test household", adults=2, children=0, side="both",
+                  invitations={e["id"]: 2 for e in events})
+    assert host.post("households", json=family).is_success
+    before = db.notifications.count_documents({})
+    for _ in range(2):
+        assert host.post("campaigns/preview").json() == [
+            {"name": "Test household", "events": ["Haldi", "Wedding"]}]
+    assert before == db.notifications.count_documents({})
+    notes = host.get("notifications").json()
+    assert sorted(n["kind"] for n in notes) == ["event", "event", "pending", "pending"]
+    ids = [n["id"] for n in notes]
+    for _ in range(2):
+        assert host.post("notifications/read", json={"ids": ids}).is_success
+    assert host.get("dashboard").json()["unread"] == 0
+    assert other.post("notifications/read", json={"ids": ids}).is_success
+    assert other.get("dashboard").json()["unread"] == 4
+    row = host.get("households").json()[0]["replies"][0]
+    assert host.put("attendance/" + row["id"], json=dict(
+        adults=0, children=0, status="declined", version=0)).is_success
+    assert host.post("campaigns/preview").json()[0]["events"] == ["Wedding"]
+    assert other.get("dashboard").json()["unread"] == 3
+    bill = dict(name="Decor", amount_paise=60000000, category="Flowers", expense_date="2027-05-01")
+    key = host.post("expenses", json=bill).json()["id"]
+    assert {n["kind"] for n in host.get("notifications").json() if not n["read"]} == {"overrun", "balance"}
+    tx = dict(payment_id="test", amount_paise=60000000, version=0)
+    assert host.post("expenses/" + key + "/payments", json=tx).is_success
+    assert [n["kind"] for n in host.get("notifications").json() if not n["read"]] == ["overrun"]
+
+
+def test_vendor_package():
+    a = login("vendor-host@example.com")
+    b = login("other-vendor@example.com")
+    for client in [a, b]:
+        assert client.post("weddings", json=plan).is_success
+    events = [e["id"] for e in a.get("events").json()]
+    data = dict(name="Two days", category="Photo", phone="123456", email="studio@example.com",
+                quote_paise=5000000, events=events, status="shortlisted")
+    assert b.post("vendors", json=data).status_code == 422
+    v = a.post("vendors", json=data)
+    assert v.status_code == 201
+    key = v.json()["id"]
+    path = "vendors/" + key
+    assert b.get("vendors").json() == []
+    assert a.get("expenses").json()["committed_paise"] == 0
+    bill = dict(name="Photo package", category="Photo", amount_paise=4500000,
+                expense_date="2027-05-20", vendor=key)
+    assert a.post("expenses", json=bill).status_code == 422
+    row = a.get("vendors").json()[0]
+    assert set(row["events"]) == set(events)
+    data.update(status="booked", revision=row["revision"])
+    assert b.patch(path, json={**data, "events": []}).status_code == 404
+    assert a.patch(path, json=data).is_success
+    assert a.patch(path, json=data).status_code == 409
+    assert b.post("expenses", json=bill).status_code == 404
+    expense = "expenses/" + a.post("expenses", json=bill).json()["id"]
+    tx = dict(payment_id="deposit", amount_paise=1000000, version=0)
+    assert a.post(expense+"/payments", json=tx).is_success
+    data.update(events=events[:1], revision=a.get("vendors").json()[0]["revision"])
+    assert a.patch(path, json=data).is_success
+    assert a.get("vendors").json()[0]["events"] == events[:1]
+    summary = a.get("expenses").json()
+    assert summary["committed_paise"] == 4500000
+    assert summary["balance_paise"] == 3500000
+    assert summary["bills"][0]["vendor"] == key
+    link = expense + "/vendor"
+    assert a.patch(link, json={"version": 1, "vendor": None}).is_success
+    assert a.patch(link, json={"version": 2, "vendor": key}).is_success
+    assert a.get("expenses").json()["paid_paise"] == 1000000
+    data.update(status="cancelled", revision=a.get("vendors").json()[0]["revision"])
+    assert a.patch(path, json=data).is_success
+    assert a.get("vendors").json()[0]["events"] == []
+    assert a.get("expenses").json()["balance_paise"] == 3500000
