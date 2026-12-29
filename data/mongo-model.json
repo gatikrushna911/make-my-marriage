@@ -35,6 +35,32 @@
           },
           "updated_at": {
             "bsonType": "date"
+          },
+          "auth_providers": {
+            "bsonType": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "google",
+                "email"
+              ]
+            }
+          },
+          "email_verified": {
+            "bsonType": "bool"
+          },
+          "profile_completed": {
+            "bsonType": "bool"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "disabled"
+            ]
+          },
+          "last_login_at": {
+            "bsonType": "date"
           }
         },
         "additionalProperties": false

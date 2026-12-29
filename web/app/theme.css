@@ -21,7 +21,7 @@ em{font-family:Georgia,"Palatino Linotype",serif;font-style:italic;font-size:.91
 .avatar{display:inline-grid;place-items:center;border-radius:50%;width:38px;height:38px;font-size:1rem;font-weight:600;flex:none}
 .loading{display:grid;place-items:center;min-height:100dvh;font-size:1.1rem;color:var(--muted)}
 .login{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100svh;overflow:hidden;padding:112px 22px max(132px,19svh);background:var(--paper)}
-.login:before,.banner:before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:min(72svh,52vw);background:linear-gradient(180deg,var(--paper),transparent 16%),url('assets/lake.webp') center bottom/100% 100% no-repeat;pointer-events:none}
+.login:before,.banner:before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:min(72svh,52vw);background:linear-gradient(180deg,var(--paper),transparent 16%),url('/assets/lake.webp') center bottom/100% 100% no-repeat;pointer-events:none}
 .loginBar,.barIn{width:min(89%,1380px);display:flex;align-items:center;justify-content:space-between;margin:auto}
 .loginBar{position:absolute;top:0;min-height:clamp(76px,10.5vh,108px)}
 .back,.link{color:var(--green);font-size:.95rem;font-weight:600;gap:8px;min-height:40px}
@@ -51,7 +51,7 @@ em{font-family:Georgia,"Palatino Linotype",serif;font-style:italic;font-size:.91
 .bell.tool{position:relative;width:40px;color:var(--green)}.tool.bell svg{width:22px;height:22px}
 .bell i{position:absolute;width:10px;height:10px;right:8px;top:8px;background:#bc7c39;border-radius:50%;border:2px solid var(--paper)}
 .banner{position:relative;isolation:isolate;min-height:clamp(151px,19svh,201px);display:grid;place-items:center;text-align:center;flex:none;background:var(--paper);padding:6px 0 28px}
-.banner:before{height:100%;background:linear-gradient(180deg,var(--paper),transparent 19%),url('assets/lake.webp') center 88%/100% 155% no-repeat}
+.banner:before{height:100%;background:linear-gradient(180deg,var(--paper),transparent 19%),url('/assets/lake.webp') center 88%/100% 155% no-repeat}
 .banner h1{font-size:clamp(3.3rem,min(5.2vw,7.5svh),5rem);letter-spacing:-.05em}
 .banner h1 em{font-size:.79em}
 .subline{justify-content:center;color:#294d41;font-size:.965rem;font-weight:500;margin-top:10px}
@@ -184,7 +184,7 @@ select{cursor:pointer}
  .tool{height:38px}.profile{gap:3px}.profile .avatar{height:32px;width:32px;font-size:.92rem}
  .tools{gap:2px}.banner{min-height:121px;height:121px;margin-bottom:49px;padding:0 0 28px}
  .banner h1{font-size:clamp(2.05rem,9.5vw,2.7rem)}
- .banner:before{background-image:linear-gradient(var(--paper),#faf9f3df 39%,transparent 82%),url('assets/lake.webp');background-size:100% 100%,100% 91%;background-position:center bottom}
+ .banner:before{background-image:linear-gradient(var(--paper),#faf9f3df 39%,transparent 82%),url('/assets/lake.webp');background-size:100% 100%,100% 91%;background-position:center bottom}
  .subline{font-size:.78rem;margin-top:8px}.subline span{gap:4px}.subline span+span:before{margin-inline:8px 4px;height:11px}
  .subline svg{width:13px;height:13px}.content{width:92%;padding-top:20px;padding-bottom:36px}
  .viewTitle{margin-bottom:15px}.viewTitle h2{font-size:1.8rem}

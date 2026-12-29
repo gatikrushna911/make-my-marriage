@@ -1,0 +1,87 @@
+.profile svg,
+.navLink span,
+.subline span span,
+.back span,
+.loginBtn span {
+  display: inline-flex;
+}
+.card,
+dialog,
+.stat,
+.loginBox,
+.welcomeBox,
+.inviteItem b {
+  overflow-wrap: anywhere;
+}
+.inviteItem b,
+.line span {
+  min-width: 0;
+}
+.inviteItem button {
+  flex-shrink: 0;
+}
+.stat strong {
+  font-size: clamp(1.35rem, 2.5vw, 2.4rem);
+}
+.card + .card {
+  margin-top: 16px;
+}
+.columns > .card {
+  margin-top: 0;
+}
+.checkEvents {
+  min-width: 0;
+}
+.notice button {
+  min-height: 36px;
+}
+@media (max-width: 620px) {
+  .navLink > span {
+    display: none;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .banner h1.longer {
+    font-size: 1.12rem;
+  }
+  .stat strong {
+    font-size: 1.32rem;
+  }
+  .subline {
+    flex-wrap: wrap;
+  }
+  .tools .profile {
+    font-size: 0.78rem;
+  }
+  .barIn nav {
+    padding: 0 3px;
+    gap: 2px;
+  }
+  .loginBox {
+    min-width: 0;
+  }
+  .inviteItem {
+    flex-wrap: wrap;
+  }
+}
+.setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+@media (max-width: 520px) {
+  .setup-actions {
+    gap: 10px;
+  }
+  .setup-actions .back span {
+    display: none;
+  }
+  .setup .loginBar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .setup .loginBar .brand img {
+    width: 36px;
+  }
+}

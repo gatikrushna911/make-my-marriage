@@ -1,12 +1,13 @@
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-// Serve the self-contained, fictional interactive preview only on the public route.
-// The browser gets no dashboard fixtures, authentication code or account data here.
-export const dynamic = 'force-static'
+// Only Home is public. Login and the private planner never load the prototype's auth scripts.
+export const dynamic = "force-static";
 export async function GET() {
-  const html = await readFile(path.resolve(process.cwd(), '../design/source/home.html'), 'utf8')
+  const cwd = process.cwd();
+  const root = path.basename(cwd) === "web" ? path.dirname(cwd) : cwd;
+  const html = await readFile(path.join(root, "design/source/home.html"), "utf8");
   return new Response(html.replaceAll("'Login.html'", "'/login'"), {
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
-  })
+    headers: { "Content-Type": "text/html; charset=utf-8" },
+  });
 }

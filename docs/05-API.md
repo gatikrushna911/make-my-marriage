@@ -6,7 +6,7 @@ Use `/api/v1` as the application prefix. These are implementation proposals for 
 | --- | --- | --- |
 | POST `/auth/email/start` | Email and optional pending-invitation context | Generic 202 response with opaque challenge reference, expiry and retry timing. Keep proof out of the response. |
 | POST `/auth/email/verify` | Challenge reference and one-time code | Consume challenge, create or resolve user and issue session. Enforce attempt and time limits. |
-| POST `/auth/google` | Google credential and server-bound flow context | Verify provider response and resolve stable subject. Handle account-linking conflicts explicitly. |
+| POST `/auth/google` | Google credential and server-bound flow context | Verify provider response and resolve stable subject. Reject conflicting identities. |
 | GET `/me` | Session | Safe user profile, active membership summary or invitation state. Never expose another plan. |
 | POST `/auth/logout` | Session and CSRF protection | Invalidate the session and clear the cookie. |
 | POST `/weddings` | Verified account without an active wedding, partner names, date, place, time zone, selected events and budget in paise | Create wedding, first admin and default events. Return 201. |

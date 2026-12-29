@@ -23,7 +23,7 @@ a.brand,a.back,.smallNote [data-symbol],.loginBtn [data-symbol]{display:inline-f
 .login .smallNote{font-size:.835rem;text-align:center;gap:6px}
 .loginBox .link{font-size:.91rem}
 .setup{height:100dvh;overflow:auto;position:relative;isolation:isolate;background:var(--paper);padding-bottom:84px}
-.setup:before{position:fixed;content:"";inset:auto 0 0;z-index:-1;height:min(51vw,60svh);background:linear-gradient(var(--paper),transparent 36%),url('assets/lake.webp') center bottom/100% 100% no-repeat}
+.setup:before{position:fixed;content:"";inset:auto 0 0;z-index:-1;height:min(51vw,60svh);background:linear-gradient(var(--paper),transparent 36%),url('/assets/lake.webp') center bottom/100% 100% no-repeat}
 .setup .loginBar{position:relative}
 .choicePanel{width:min(92%,550px);margin:clamp(28px,5svh,70px) auto 0;text-align:center}
 .choicePanel h1{font-size:clamp(2.75rem,5vw,4rem)}

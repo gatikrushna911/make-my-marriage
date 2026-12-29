@@ -29,6 +29,8 @@ model["member_invitations"]["indexes"].append({
 schema("member_invitations")["properties"]["status"]["enum"].append("declined")
 schema("weddings")["properties"]["city"] = {"bsonType":"string","minLength":1}
 
+schema("users")["properties"].update({'auth_providers': {'bsonType': 'array', 'uniqueItems': True, 'minItems': 1, 'items': {'enum': ['google', 'email']}}, 'email_verified': {'bsonType': 'bool'}, 'profile_completed': {'bsonType': 'bool'}, 'status': {'enum': ['active', 'disabled']}, 'last_login_at': {'bsonType': 'date'}})
+
 def encode(value, spec, path):
     kind = spec.get("bsonType")
     if "enum" in spec:
